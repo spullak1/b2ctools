@@ -1,0 +1,45 @@
+{
+  "tenant_subdomain": "emciamsb",
+  "tenant_id": "1f923b44-6b9b-4bdf-acfb-61a4a101356f",
+  "scopes": "openid profile offline_access",
+  "http_timeout_seconds": 30,
+  "verify_id_token_signature": false,
+  "v1": {
+    "client_id": "332b5ac5-73ff-4214-989c-9c4d1b01823e",
+    "authority": "https://emciamsb.ciamlogin.com/emciamsb.onmicrosoft.com"
+
+
+  },
+  "v2": {
+    "client_id": "f4f917ae-323e-470f-96ef-60ef7b3b3722",
+     "authority": "https://emciamsb.ciamlogin.com/emciamsb.onmicrosoft.com"
+
+  },
+  "accounts": {
+    "password_only": {
+      "username": "password_only@team688996.testinator.email",
+      "password_env": "EEID_PWD_PASSWORD_ONLY",
+      "first_factor": "password",
+      "mfa": false
+    },
+    "password_mfa_email": {
+      "username": "password_mfa_email@team688996.testinator.email",
+      "password_env": "EEID_PWD_PASSWORD_MFA_EMAIL",
+      "first_factor": "password",
+      "mfa": true,
+      "mfa_channel": "email"
+    },
+    "password_mfa_sms": {
+      "username": "password_mfa_sms@team688996.testinator.email",
+      "password_env": "EEID_PWD_PASSWORD_MFA_SMS",
+      "first_factor": "password",
+      "mfa": true,
+      "mfa_channel": "sms"
+    },
+    "email_otp": {
+      "username": "spullak@gmail.com",
+      "first_factor": "email_otp",
+      "mfa": false
+    }
+  }
+}

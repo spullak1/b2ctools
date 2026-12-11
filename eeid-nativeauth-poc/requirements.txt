@@ -1,0 +1,7 @@
+requests>=2.32
+pytest>=8.2
+pyjwt[crypto]>=2.8
+python-dotenv>=1.0
+rich>=13.7
+# offline harness self-tests only (tests/test_offline_mock.py)
+responses>=0.25

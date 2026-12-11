@@ -1,0 +1,42 @@
+{
+  "tenant_subdomain": "REPLACE_ME",
+  "tenant_id": "REPLACE-WITH-DIRECTORY-TENANT-ID-GUID",
+  "scopes": "openid profile offline_access",
+  "http_timeout_seconds": 30,
+  "verify_id_token_signature": false,
+  "v1": {
+    "client_id": "REPLACE-V1-APP-CLIENT-ID",
+    "authority": null
+  },
+  "v2": {
+    "client_id": "REPLACE-V2-APP-CLIENT-ID",
+    "authority_host": null
+  },
+  "accounts": {
+    "password_only": {
+      "username": "REPLACE-user1@yourtenant.example",
+      "password_env": "EEID_PWD_PASSWORD_ONLY",
+      "first_factor": "password",
+      "mfa": false
+    },
+    "password_mfa_email": {
+      "username": "REPLACE-user2@yourtenant.example",
+      "password_env": "EEID_PWD_PASSWORD_MFA_EMAIL",
+      "first_factor": "password",
+      "mfa": true,
+      "mfa_channel": "email"
+    },
+    "password_mfa_sms": {
+      "username": "REPLACE-user3@yourtenant.example",
+      "password_env": "EEID_PWD_PASSWORD_MFA_SMS",
+      "first_factor": "password",
+      "mfa": true,
+      "mfa_channel": "sms"
+    },
+    "email_otp": {
+      "username": "REPLACE-user4@yourtenant.example",
+      "first_factor": "email_otp",
+      "mfa": false
+    }
+  }
+}
