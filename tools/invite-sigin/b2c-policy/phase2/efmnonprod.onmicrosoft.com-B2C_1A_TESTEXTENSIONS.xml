@@ -41,14 +41,14 @@
           <DisplayName>Check the invitation is still valid</DisplayName>
           <Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.RestfulProvider, Web.TPEngine, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
           <Metadata>
-            <Item Key="ServiceUrl">https://REPLACE-WITH-BFF-HOST/api/b2c/validate-hint</Item>
+            <Item Key="ServiceUrl"> https://nonclimactical-twila-stickily.ngrok-free.dev/api/b2c/validate-hint</Item>
             <Item Key="AuthenticationType">ApiKeyHeader</Item>
             <Item Key="SendClaimsIn">Body</Item>
             <Item Key="AllowInsecureAuthInProduction">false</Item>
           </Metadata>
           <CryptographicKeys>
             <!-- Policy key B2C_1A_InviteRestApiKey = the BFF's B2C_REST_API_KEY. Key Id = header name. -->
-            <Key Id="X-Api-Key" StorageReferenceId="B2C_1A_InviteRestApiKey" />
+            <Key Id="X-Api-Key" StorageReferenceId="B2C_1A_TestInviteRestApiKey" />
           </CryptographicKeys>
           <InputClaims>
             <InputClaim ClaimTypeReferenceId="hintJti" PartnerClaimType="jti" />
