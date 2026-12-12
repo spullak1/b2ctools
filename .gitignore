@@ -99,3 +99,4 @@ build/
 # ------------------------------------------------------------------------------
 
 node_modules/
+/tools/invite-sigin/efmdemo2/config.js
