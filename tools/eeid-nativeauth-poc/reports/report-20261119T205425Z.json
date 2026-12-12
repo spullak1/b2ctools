@@ -1,0 +1,391 @@
+{
+  "generated_utc": "20261119T205425Z",
+  "journeys": [
+    {
+      "version": "v1",
+      "account": "password_only",
+      "outcome": "error",
+      "error": "token: HTTP 400 invalid_grant correlation_id=e9c24397-52fc-40be-a4f1-4e0c199ad09b",
+      "mfa_performed": false,
+      "mfa_channel": null,
+      "total_ms": 847.7,
+      "steps": [
+        {
+          "name": "initiate",
+          "status": 200,
+          "elapsed_ms": 441.9,
+          "note": ""
+        },
+        {
+          "name": "challenge",
+          "status": 200,
+          "elapsed_ms": 168.8,
+          "note": ""
+        },
+        {
+          "name": "token(password)",
+          "status": 400,
+          "elapsed_ms": 236.7,
+          "note": "invalid_grant"
+        }
+      ],
+      "token_types_issued": [],
+      "id_token_header": null,
+      "id_token_claims": {},
+      "access_token_header_alg": null,
+      "checks": [],
+      "refresh": null
+    },
+    {
+      "version": "v2",
+      "account": "password_only",
+      "outcome": "error",
+      "error": "HTTP 400 invalidGrant (invalidUserNameOrPassword) correlation_id=989baef1-bd67-4dc5-880d-b00e7155a974",
+      "mfa_performed": false,
+      "mfa_channel": null,
+      "total_ms": 1185.5,
+      "steps": [
+        {
+          "name": "authorize-challenge",
+          "status": 401,
+          "elapsed_ms": 412.8,
+          "note": "InsufficientAuthorization"
+        },
+        {
+          "name": "signin/start",
+          "status": 200,
+          "elapsed_ms": 336.9,
+          "note": ""
+        },
+        {
+          "name": "challenge(password)",
+          "status": 200,
+          "elapsed_ms": 121.0,
+          "note": ""
+        },
+        {
+          "name": "verify(password)",
+          "status": 400,
+          "elapsed_ms": 314.3,
+          "note": "invalidGrant/invalidUserNameOrPassword"
+        }
+      ],
+      "token_types_issued": [],
+      "id_token_header": null,
+      "id_token_claims": {},
+      "access_token_header_alg": null,
+      "checks": [],
+      "refresh": null
+    },
+    {
+      "version": "v1",
+      "account": "password_mfa_email",
+      "outcome": "error",
+      "error": "initiate: HTTP 400 user_not_found correlation_id=1c59d2f8-dc1e-416a-848f-dfcd3768340f",
+      "mfa_performed": false,
+      "mfa_channel": null,
+      "total_ms": 314.1,
+      "steps": [
+        {
+          "name": "initiate",
+          "status": 400,
+          "elapsed_ms": 314.0,
+          "note": "user_not_found"
+        }
+      ],
+      "token_types_issued": [],
+      "id_token_header": null,
+      "id_token_claims": {},
+      "access_token_header_alg": null,
+      "checks": [],
+      "refresh": null
+    },
+    {
+      "version": "v2",
+      "account": "password_mfa_email",
+      "outcome": "error",
+      "error": "HTTP 400 invalidRequest (userNotFound) correlation_id=cdf063d1-44a7-4695-883b-31b92f4e0553",
+      "mfa_performed": false,
+      "mfa_channel": null,
+      "total_ms": 356.3,
+      "steps": [
+        {
+          "name": "authorize-challenge",
+          "status": 401,
+          "elapsed_ms": 198.4,
+          "note": "InsufficientAuthorization"
+        },
+        {
+          "name": "signin/start",
+          "status": 400,
+          "elapsed_ms": 157.5,
+          "note": "invalidRequest/userNotFound"
+        }
+      ],
+      "token_types_issued": [],
+      "id_token_header": null,
+      "id_token_claims": {},
+      "access_token_header_alg": null,
+      "checks": [],
+      "refresh": null
+    },
+    {
+      "version": "v1",
+      "account": "password_mfa_sms",
+      "outcome": "tokens",
+      "error": null,
+      "mfa_performed": false,
+      "mfa_channel": null,
+      "total_ms": 627.8,
+      "steps": [
+        {
+          "name": "initiate",
+          "status": 200,
+          "elapsed_ms": 127.7,
+          "note": ""
+        },
+        {
+          "name": "challenge",
+          "status": 200,
+          "elapsed_ms": 268.8,
+          "note": ""
+        },
+        {
+          "name": "token(password)",
+          "status": 200,
+          "elapsed_ms": 230.9,
+          "note": ""
+        }
+      ],
+      "token_types_issued": [
+        "access_token",
+        "id_token",
+        "refresh_token"
+      ],
+      "id_token_header": {
+        "typ": "JWT",
+        "alg": "RS256",
+        "kid": "Ye86fXRKY3tu9s5BVb27LCHiGf8"
+      },
+      "id_token_claims": {
+        "aud": "332b5ac5-73ff-4214-989c-9c4d1b01823e",
+        "iss": "https://1f923b44-6b9b-4bdf-acfb-61a4a101356f.ciamlogin.com/1f923b44-6b9b-4bdf-acfb-61a4a101356f/v2.0",
+        "iat": 1795121362,
+        "exp": 1795125262,
+        "name": "password_mfa_sms",
+        "oid": "49a9cac7-899f-4f63-8d7d-7838f17663c7",
+        "preferred_username": "password_mfa_sms@team688996.testinator.email",
+        "sub": "tM-UvQSDSeOLwYHx5JdpcaqLUXYvrlrWkmabnCxLyNQ",
+        "tid": "1f923b44-6b9b-4bdf-acfb-61a4a101356f",
+        "ver": "2.0"
+      },
+      "access_token_header_alg": "RS256",
+      "checks": [
+        {
+          "name": "ver is 2.0",
+          "passed": true,
+          "detail": "ver='2.0'",
+          "severity": "error"
+        },
+        {
+          "name": "aud == client_id",
+          "passed": true,
+          "detail": "aud='332b5ac5-73ff-4214-989c-9c4d1b01823e'",
+          "severity": "error"
+        },
+        {
+          "name": "tid == tenant_id",
+          "passed": true,
+          "detail": "tid='1f923b44-6b9b-4bdf-acfb-61a4a101356f'",
+          "severity": "error"
+        },
+        {
+          "name": "iss contains tenant_id",
+          "passed": true,
+          "detail": "iss='https://1f923b44-6b9b-4bdf-acfb-61a4a101356f.ciamlogin.com/1f923b44-6b9b-4bdf-acfb-61a4a101356f/v2.0'",
+          "severity": "error"
+        },
+        {
+          "name": "exp in the future",
+          "passed": true,
+          "detail": "exp=1795125262",
+          "severity": "error"
+        },
+        {
+          "name": "iat not in the future",
+          "passed": true,
+          "detail": "iat=1795121362",
+          "severity": "error"
+        },
+        {
+          "name": "nbf not in the future",
+          "passed": true,
+          "detail": "nbf=1795121362",
+          "severity": "error"
+        },
+        {
+          "name": "sub present",
+          "passed": true,
+          "detail": "",
+          "severity": "error"
+        },
+        {
+          "name": "oid present",
+          "passed": true,
+          "detail": "oid is expected in external-tenant id_tokens",
+          "severity": "warn"
+        },
+        {
+          "name": "user identifier matches username",
+          "passed": true,
+          "detail": "candidates=['password_mfa_sms@team688996.testinator.email']",
+          "severity": "warn"
+        },
+        {
+          "name": "amr contains 'mfa'",
+          "passed": false,
+          "detail": "amr=[] (depends on tenant/optional-claims config)",
+          "severity": "warn"
+        },
+        {
+          "name": "access token tid == tenant_id",
+          "passed": true,
+          "detail": "tid='1f923b44-6b9b-4bdf-acfb-61a4a101356f'",
+          "severity": "error"
+        },
+        {
+          "name": "access token exp in the future",
+          "passed": true,
+          "detail": "exp=1795125593",
+          "severity": "error"
+        },
+        {
+          "name": "access token has aud",
+          "passed": true,
+          "detail": "",
+          "severity": "warn"
+        }
+      ],
+      "refresh": {
+        "ok": true,
+        "status": 200,
+        "error": null,
+        "rotated": true,
+        "has_id_token": true,
+        "same_subject": true
+      }
+    },
+    {
+      "version": "v2",
+      "account": "password_mfa_sms",
+      "outcome": "error",
+      "error": "resume: HTTP 400 invalid_grant (web_redirect_required) correlation_id=d4fd799b-ae93-4ac0-ac95-932f1e26c2d5",
+      "mfa_performed": false,
+      "mfa_channel": null,
+      "total_ms": 1407.0,
+      "steps": [
+        {
+          "name": "authorize-challenge",
+          "status": 401,
+          "elapsed_ms": 147.1,
+          "note": "InsufficientAuthorization"
+        },
+        {
+          "name": "signin/start",
+          "status": 200,
+          "elapsed_ms": 757.8,
+          "note": ""
+        },
+        {
+          "name": "challenge(password)",
+          "status": 200,
+          "elapsed_ms": 119.0,
+          "note": ""
+        },
+        {
+          "name": "verify(password)",
+          "status": 200,
+          "elapsed_ms": 179.1,
+          "note": ""
+        },
+        {
+          "name": "authorize-challenge(resume)",
+          "status": 400,
+          "elapsed_ms": 203.2,
+          "note": "invalid_grant/web_redirect_required"
+        }
+      ],
+      "token_types_issued": [],
+      "id_token_header": null,
+      "id_token_claims": {},
+      "access_token_header_alg": null,
+      "checks": [],
+      "refresh": null
+    },
+    {
+      "version": "v1",
+      "account": "email_otp",
+      "outcome": "redirect",
+      "error": "initiate returned redirect (web fallback required)",
+      "mfa_performed": false,
+      "mfa_channel": null,
+      "total_ms": 131.4,
+      "steps": [
+        {
+          "name": "initiate",
+          "status": 200,
+          "elapsed_ms": 131.3,
+          "note": ""
+        }
+      ],
+      "token_types_issued": [],
+      "id_token_header": null,
+      "id_token_claims": {},
+      "access_token_header_alg": null,
+      "checks": [],
+      "refresh": null
+    },
+    {
+      "version": "v2",
+      "account": "email_otp",
+      "outcome": "error",
+      "error": "HTTP 400 invalidRequest correlation_id=8b7b855f-4a72-4a6e-9422-7d39c25bc059",
+      "mfa_performed": false,
+      "mfa_channel": null,
+      "total_ms": 561.3,
+      "steps": [
+        {
+          "name": "authorize-challenge",
+          "status": 401,
+          "elapsed_ms": 149.0,
+          "note": "InsufficientAuthorization"
+        },
+        {
+          "name": "signin/start",
+          "status": 200,
+          "elapsed_ms": 166.0,
+          "note": ""
+        },
+        {
+          "name": "challenge(password)",
+          "status": 200,
+          "elapsed_ms": 106.9,
+          "note": ""
+        },
+        {
+          "name": "verify(password)",
+          "status": 400,
+          "elapsed_ms": 138.8,
+          "note": "invalidRequest"
+        }
+      ],
+      "token_types_issued": [],
+      "id_token_header": null,
+      "id_token_claims": {},
+      "access_token_header_alg": null,
+      "checks": [],
+      "refresh": null
+    }
+  ],
+  "comparisons": []
+}

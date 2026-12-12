@@ -1,0 +1,53 @@
+{
+  "generated_utc": "20261120T060747Z",
+  "journeys": [
+    {
+      "version": "v1",
+      "account": "password_mfa_email",
+      "outcome": "error",
+      "error": "mfa challenge: HTTP 403 invalid_request correlation_id=a4f654ef-1ac8-47c4-b32e-cf162fd6e1ef",
+      "mfa_performed": false,
+      "mfa_channel": null,
+      "total_ms": 1833.1,
+      "steps": [
+        {
+          "name": "initiate",
+          "status": 200,
+          "elapsed_ms": 710.6,
+          "note": ""
+        },
+        {
+          "name": "challenge",
+          "status": 200,
+          "elapsed_ms": 159.4,
+          "note": ""
+        },
+        {
+          "name": "token(password)",
+          "status": 400,
+          "elapsed_ms": 349.5,
+          "note": "invalid_grant/mfa_required"
+        },
+        {
+          "name": "introspect",
+          "status": 200,
+          "elapsed_ms": 135.1,
+          "note": ""
+        },
+        {
+          "name": "challenge(mfa)",
+          "status": 403,
+          "elapsed_ms": 477.5,
+          "note": "invalid_request"
+        }
+      ],
+      "token_types_issued": [],
+      "id_token_header": null,
+      "id_token_claims": {},
+      "access_token_header_alg": null,
+      "checks": [],
+      "refresh": null
+    }
+  ],
+  "comparisons": []
+}
