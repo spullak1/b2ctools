@@ -23,7 +23,7 @@ let showchgpwdbut = true;
 const msalInstance = new msal.PublicClientApplication({
   auth: {
     clientId:                  B2C_CONFIG.clientId,
-    authority:                 authority(B2C_CONFIG.policies.standard),
+    authority:                 authority(B2C_CONFIG.policies.SecondAndRegularLogin),
     knownAuthorities:          [`${B2C_CONFIG.tenant}.b2clogin.com`],
     redirectUri:               B2C_CONFIG.redirectUri,
     postLogoutRedirectUri:     B2C_CONFIG.postLogoutUri,
@@ -172,7 +172,7 @@ function renderPhonePanel(state, profile = null, errorMsg = "") {
 ═══════════════════════════════════════════════════════════ */
 
 async function signIn(type) {
-  const policy = B2C_CONFIG.policies[type] || B2C_CONFIG.policies.standard;
+  const policy = B2C_CONFIG.policies[type] || B2C_CONFIG.policies.SecondAndRegularLogin;
   
 
   Logger.info("SIGNIN_INITIATED", { type, policy });
@@ -198,7 +198,7 @@ async function signIn(type) {
 ═══════════════════════════════════════════════════════════ */
 
 async function signIn2(type, value, emailOverride) {
-  const policy = B2C_CONFIG.policies[type] || B2C_CONFIG.policies.standard;
+  const policy = B2C_CONFIG.policies[type] || B2C_CONFIG.policies.SecondAndRegularLogin;
   let lhint = '';
   Logger.info("SIGNIN_INITIATED", { type, policy, value });
 
@@ -266,13 +266,14 @@ async function signOut() {
   const accounts = msalInstance.getAllAccounts();
   const account  = accounts[0];
   Logger.info("SIGNOUT_INITIATED", { username: account?.username });
-
+  
   try {
     await msalInstance.logoutRedirect({
       account,
       postLogoutRedirectUri: B2C_CONFIG.postLogoutUri,
       correlationId:         Logger.correlationId,
-      onRedirectNavigate: (_url) => {
+      authority:             authority(B2C_CONFIG.policies.SecondAndRegularLogin),
+       onRedirectNavigate: (_url) => {
         sessionStorage.clear();
         return true; 
       },
@@ -360,16 +361,7 @@ async function updatePhoneAndSignInMFA() {
     showToast("Phone updated — redirecting to MFA…", "success");
     const account = msalInstance.getAllAccounts()[0];
     // BFF confirmed Graph update → kick off MFA sign-in with new number
-    
-    /*await msalInstance.loginRedirect({
-      authority:  authority(B2C_CONFIG.policies.mfa),
-      scopes:     B2C_CONFIG.scopes,
-      loginHint:  account?.username,
-      prompt: 'login',
-      correlationId: Logger.correlationId,
-    });*/
-      
-      
+
       // 4. Log correctly using a template literal or direct variable
       Logger.info(`Account Name : ${account.username}`);
       console.log("Full MSAL Account Object:", account);
@@ -693,9 +685,6 @@ function renderProfilePanel(state, profile = null, errorMsg = "") {
 }
 
 /* ── Stamp policy labels on tiles from config ────────────── */
-//document.getElementById("label-standard").textContent = B2C_CONFIG.policies.standard;
-//document.getElementById("label-mfa").textContent      = B2C_CONFIG.policies.mfa;
-//document.getElementById("label-nomfa").textContent    = B2C_CONFIG.policies.nomfa;
 function submitBffEmail() {
   const input        = document.getElementById("bff-email-input");
   const hintEl       = document.getElementById("bff-email-hint");

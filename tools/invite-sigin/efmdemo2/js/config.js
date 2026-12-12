@@ -2,25 +2,25 @@
    config.js — B2C tenant + policy configuration
    Update this file only. Nothing else needs to change.
 ═══════════════════════════════════════════════════════════ */
-
 const B2C_CONFIG = {
 
   // ── Tenant ────────────────────────────────────────────────
-  tenant:   "<fill tenant>",
-  domain:   "<fill domain>.onmicrosoft.com",
+  tenant:   "efmnonprod",
+  domain:   "efmnonprod.onmicrosoft.com",
 
    testEmails: [
-    "fill email",
+    "jane.doe.asdas@team688996.testinator.email",
+    "calvin_phone@team688996.testinator.email",
+    "calvin_nophone@team688996.testinator.emai",
+    "efmdigimodoidctest@dev.ehi.com",
   ],
   // ── App Registration ──────────────────────────────────────
     //TestJwtWebApp
-    clientId:  '<fill clientid>',
+    clientId:  '3c9fd16d-917b-471c-a574-4a2b5f224cfe',
   // ── Custom Policies ───────────────────────────────────────
   policies: {
-    standard:       "B2C_1A_SIGNINADAPTIVE_Test",
-    passwordChange: "B2C_1A_PasswordChange",
-    mfa:            "B2C_1A_SIGNINADAPTIVE_Test"
-    
+    SecondAndRegularLogin:  "B2C_1A_SIGNINADAPTIVE_Test",
+    PasswordChange: "B2C_1A_PasswordChange",
   },
 
   // ── Driver invitation flow (NEW) ──────────────────────────
@@ -40,8 +40,8 @@ const B2C_CONFIG = {
  postLogoutUri: 'http://localhost:3085/',
   // ── Scopes ────────────────────────────────────────────────
   // Add API scopes here if calling a backend, e.g.:
-  // "https://<fillb2ctenant>.onmicrosoft.com/api/user.read"
-  scopes: ["openid", "profile", "email" , "https://<fill b2ctenant>.onmicrosoft.com/testwebapi/profile.read" ],
+  // "https://efmnonprod.onmicrosoft.com/api/user.read"
+  scopes: ["openid", "profile", "email" , "https://efmnonprod.onmicrosoft.com/testwebapi/profile.read" ],
 
   //BFF URL 
   bffBaseUrl: "http://localhost:8000",
