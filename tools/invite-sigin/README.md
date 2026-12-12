@@ -2,8 +2,7 @@
 
 The e-mail link now opens the **SPA**; the SPA gets a short-lived `id_token_hint` from the **BFF**, and
 **MSAL** starts the InvitePasswordSet journey itself. The BFF stores every invite (single use, expiry,
-revoke). Design document (diagrams, problems to demo, rollout):
-https://claude.ai/artifact/9hsQDesnuRWxPbUWL5gjKd
+revoke).
 
 ## Layout
 | Path | What |
