@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TrustFrameworkPolicy xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/online/cpim/schemas/2013/06" PolicySchemaVersion="0.3.0.0" TenantId="efmnonprod.onmicrosoft.com" PolicyId="B2C_1A_TestExtensions" PublicPolicyUri="http://efmnonprod.onmicrosoft.com/B2C_1A_TestExtensions">
+  <BasePolicy>
+    <TenantId>efmnonprod.onmicrosoft.com</TenantId>
+    <PolicyId>B2C_1A_UserJourneyExtensions</PolicyId>
+  </BasePolicy>
+  <!-- Overrides ONLY apply to policies that inherit from B2C_1A_TestExtensions.
+       Existing policies (B2C_1A_InvitePasswordSet etc.) are unaffected. -->
+  <ClaimsProviders>
+    <ClaimsProvider>
+      <DisplayName>Test invite id_token_hint override</DisplayName>
+      <TechnicalProfiles>
+        <TechnicalProfile Id="PasswordResetTokenHint_ExtractClaims">
+          <Metadata>
+            <Item Key="issuer">https://invite-test.local</Item>
+            <Item Key="IdTokenAudience">https://efmnonprod.b2clogin.com/efmnonprod.onmicrosoft.com/B2C_1A_InvitePasswordSet_Test</Item>
+          </Metadata>
+          <CryptographicKeys>
+            <Key Id="issuer_secret" StorageReferenceId="B2C_1A_TestInviteHintKey" />
+          </CryptographicKeys>
+        </TechnicalProfile>
+      </TechnicalProfiles>
+    </ClaimsProvider>
+  </ClaimsProviders>
+</TrustFrameworkPolicy>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TrustFrameworkPolicy xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/online/cpim/schemas/2013/06" PolicySchemaVersion="0.3.0.0" TenantId="efmnonprod.onmicrosoft.com" PolicyId="B2C_1A_TestExtensions" PublicPolicyUri="http://efmnonprod.onmicrosoft.com/B2C_1A_TestExtensions">
+  <BasePolicy>
+    <TenantId>efmnonprod.onmicrosoft.com</TenantId>
+    <PolicyId>B2C_1A_UserJourneyExtensions</PolicyId>
+  </BasePolicy>
+  <!-- Overrides ONLY apply to policies that inherit from B2C_1A_TestExtensions.
+       Existing policies (B2C_1A_InvitePasswordSet etc.) are unaffected. -->
+  <BuildingBlocks>
+    <ClaimsSchema>
+      <ClaimType Id="hintJti">
+        <DisplayName>id_token_hint jti</DisplayName>
+        <DataType>string</DataType>
+      </ClaimType>
+    </ClaimsSchema>
+  </BuildingBlocks>
+  <ClaimsProviders>
+    <ClaimsProvider>
+      <DisplayName>Test invite id_token_hint override</DisplayName>
+      <TechnicalProfiles>
+        <TechnicalProfile Id="PasswordResetTokenHint_ExtractClaims">
+          <Metadata>
+            <Item Key="issuer">https://invite-test.local</Item>
+            <Item Key="IdTokenAudience">https://efmnonprod.b2clogin.com/efmnonprod.onmicrosoft.com/B2C_1A_InvitePasswordSet_Test</Item>
+          </Metadata>
+          <CryptographicKeys>
+            <Key Id="issuer_secret" StorageReferenceId="B2C_1A_TestInviteHintKey" />
+          </CryptographicKeys>
+          <!-- NEW (phase 2): also extract jti so it can be sent to the BFF.
+               Merged with the base profile's existing readonlyEmail output claim. -->
+          <OutputClaims>
+            <OutputClaim ClaimTypeReferenceId="hintJti" PartnerClaimType="jti" />
+          </OutputClaims>
+        </TechnicalProfile>
+      </TechnicalProfiles>
+    </ClaimsProvider>
+    <ClaimsProvider>
+      <DisplayName>Invite service (BFF)</DisplayName>
+      <TechnicalProfiles>
+        <TechnicalProfile Id="REST-ValidateInviteHint">
+          <DisplayName>Check the invitation is still valid</DisplayName>
+          <Protocol Name="Proprietary" Handler="Web.TPEngine.Providers.RestfulProvider, Web.TPEngine, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+          <Metadata>
+            <Item Key="ServiceUrl">https://REPLACE-WITH-BFF-HOST/api/b2c/validate-hint</Item>
+            <Item Key="AuthenticationType">ApiKeyHeader</Item>
+            <Item Key="SendClaimsIn">Body</Item>
+            <Item Key="AllowInsecureAuthInProduction">false</Item>
+          </Metadata>
+          <CryptographicKeys>
+            <!-- Policy key B2C_1A_InviteRestApiKey = the BFF's B2C_REST_API_KEY. Key Id = header name. -->
+            <Key Id="X-Api-Key" StorageReferenceId="B2C_1A_InviteRestApiKey" />
+          </CryptographicKeys>
+          <InputClaims>
+            <InputClaim ClaimTypeReferenceId="hintJti" PartnerClaimType="jti" />
+          </InputClaims>
+          <UseTechnicalProfileForSessionManagement ReferenceId="SM-Noop" />
+        </TechnicalProfile>
+      </TechnicalProfiles>
+    </ClaimsProvider>
+  </ClaimsProviders>
+  <UserJourneys>
+    <UserJourney Id="InvitePasswordSetOnlyPhoneMFA_Test">
+      <OrchestrationSteps>
+        <!-- 				Step 1: Extract claims from signed id_token_hint. 				Outputs: readonlyEmail 				Does NOT output objectId — that is why Step 3 exists. 			  -->
+        <OrchestrationStep Order="1" Type="GetClaims" CpimIssuerTechnicalProfileReferenceId="PasswordResetTokenHint_ExtractClaims" />
+        <!-- NEW (phase 2): ask the BFF "is this invite still valid?" BEFORE any user interaction.
+             Hints cannot be revoked in B2C; this step makes the BFF's used / revoked / expired
+             state authoritative inside the journey itself. A 409 from the BFF stops the journey. -->
+        <OrchestrationStep Order="2" Type="ClaimsExchange">
+          <ClaimsExchanges>
+            <ClaimsExchange Id="ValidateInviteHint" TechnicalProfileReferenceId="REST-ValidateInviteHint" />
+          </ClaimsExchanges>
+        </OrchestrationStep>
+        <!-- 				Step 3: AAD lookup by readonlyEmail. 				Input:  readonlyEmail → maps to signInNames.emailAddress in AAD. 				Output: objectId → now in claims bag for PhoneFactor Step 5. 						strongAuthenticationPhoneNumber → pre-filled in Step 4. 				This step is what populates objectId — required by 				PhoneFactor's CreateUserIdForMFA transformation. 			  -->
+        <OrchestrationStep Order="3" Type="ClaimsExchange">
+          <ClaimsExchanges>
+            <ClaimsExchange Id="AADUserReadByEmail" TechnicalProfileReferenceId="SelfAsserted-ReadonlyEmailForPhoneMFA" />
+          </ClaimsExchanges>
+        </OrchestrationStep>
+        <!-- 				Step 3: Phone confirm / correct. 				Field pre-filled when Python stored phone at invite time 				(strongAuthenticationPhoneNumber loaded from AAD in Step 3). 				Field blank only when phone was not collected at invite time. 				User can correct a wrong number before SMS fires. 				IncludeInSso=false — always executes, never skipped by 				a stale SM-MFA session cookie. 			  -->
+        <OrchestrationStep Order="4" Type="ClaimsExchange">
+          <ClaimsExchanges>
+            <ClaimsExchange Id="PhoneEntry" TechnicalProfileReferenceId="SelfAsserted-PhoneEntry" />
+          </ClaimsExchanges>
+        </OrchestrationStep>
+        <!-- 				Step 5: SMS OTP — proves phone ownership. 				objectId is now in claims bag from Step 3 ✅ 				strongAuthenticationPhoneNumber is in claims bag from Step 3/4. 				PhoneFactor skips its own entry form and fires SMS directly. 				Outputs: Verified.strongAuthenticationPhoneNumber 			  -->
+        <OrchestrationStep Order="5" Type="ClaimsExchange">
+          <ClaimsExchanges>
+            <ClaimsExchange Id="PhoneVerification" TechnicalProfileReferenceId="PhoneFactor-InputOrVerify" />
+          </ClaimsExchanges>
+        </OrchestrationStep>
+        <!-- 				Step 6: Persist verified phone to AAD. 				Writes Verified.strongAuthenticationPhoneNumber back to 				the directory — ensures persisted value is always what 				PhoneFactor actually verified, not what was pre-stored. 			  -->
+        <OrchestrationStep Order="6" Type="ClaimsExchange">
+          <ClaimsExchanges>
+            <ClaimsExchange Id="WritePhoneNumber" TechnicalProfileReferenceId="AAD-UserWritePhoneNumberUsingObjectId" />
+          </ClaimsExchanges>
+        </OrchestrationStep>
+        <!-- 				Step 7: Set password. 			  -->
+        <OrchestrationStep Order="7" Type="ClaimsExchange">
+          <ClaimsExchanges>
+            <ClaimsExchange Id="SetPassword" TechnicalProfileReferenceId="SelfAsserted-SetNewPassword" />
+          </ClaimsExchanges>
+        </OrchestrationStep>
+        <!-- 				Step 8: Issue token. 			  -->
+        <OrchestrationStep Order="8" Type="SendClaims" CpimIssuerTechnicalProfileReferenceId="JwtIssuer" />
+      </OrchestrationSteps>
+    </UserJourney>
+  </UserJourneys>
+</TrustFrameworkPolicy>

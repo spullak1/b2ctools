@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EFM Identity Portal</title>
+  <script src="https://alcdn.msauth.net/browser/2.38.0/js/msal-browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+    <!-- ══════════════════════════════════════════
+         LOADING OVERLAY
+    ══════════════════════════════════════════ -->
+    <div id="loading"><div class="spinner"></div></div>
+    
+    <!-- ══════════════════════════════════════════
+         TOAST
+    ══════════════════════════════════════════ -->
+    <div id="toast"></div>
+    
+    <!-- ══════════════════════════════════════════
+         HOME VIEW
+    ══════════════════════════════════════════ -->
+    <div id="home-view" class="view">
+    
+      <!-- Top navigation bar -->
+      <header class="home-topbar">
+        <div class="home-topbar-inner">
+          <div class="topbar-brand">
+            <span class="topbar-logo">EFM Identity</span>
+            <span class="topbar-divider"></span>
+            <span class="topbar-sub">B2C Prototype Lab</span>
+          </div>
+          <div class="topbar-right">
+            <span class="env-badge">Non-Prod</span>
+            <span class="tenant-badge">efmnonprod</span>
+          </div>
+        </div>
+      </header>
+    
+      <!-- Hero -->
+      <div class="home-hero">
+        <div class="home-hero-inner">
+          <div>
+            <div class="hero-eyebrow">B2C Identity · Azure AD · MSAL</div>
+            <h1>EFM-DIGIMOD<br><span>B2C Sign-In</span> Flows</h1>
+            <p class="hero-desc">
+              End-to-end authentication prototypes built to the security and product requirements.
+              Select a flow to launch the B2C policy and walk through the user journey.
+            </p>
+          </div>
+          <div class="hero-meta">
+            
+             <div class="meta-pill meta-pill--hoverable">
+              <div class="val">9</div>
+              <div class="lbl">Flows</div>
+              <div class="meta-tooltip meta-tooltip--wide">
+                <div class="mtt-header">
+                  <span class="mtt-dot mtt-dot--blue"></span>
+                  Authentication Flows
+                </div>
+                <ul class="mtt-list">
+                  <li><span class="mtt-num">01</span><span>SignIn—2ndFactor <em>Email OTP or Phone SMS</em></span></li>
+                  <li><span class="mtt-num">02</span><span>SignIn—2ndFactor <em>Phone SMS &amp; Voice</em></span></li>
+                  <li><span class="mtt-num">03</span><span>SignIn— <em>No MFA</em></span></li>
+                  <li><span class="mtt-num">04</span><span>Invite <em>Password Set</em></span></li>
+                  <li><span class="mtt-num">05</span><span>Change Password—2ndFactor <em>Email OTP / Phone SMS / Voice</em></span></li>
+                  <li><span class="mtt-num">06</span><span>Forgot Password—2nd Factor <em>Email OTP / Phone SMS / Voice</em></span></li>
+                  <li><span class="mtt-num">07</span><span>Pre-fill<em>Email-ID</em> flow</span></li>
+                  <li><span class="mtt-num">08</span><span>Pre-fill Email for <em>IDP redirect</em></span></li>
+                  <li><span class="mtt-num">09</span><span>Update<em>MFA Phone Number</em> flow</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ── 6 Policies pill ── -->
+            <div class="meta-pill meta-pill--hoverable">
+              <div class="val">6</div>
+              <div class="lbl">Policies</div>
+              <div class="meta-tooltip">
+                <div class="mtt-header">
+                  <span class="mtt-dot mtt-dot--violet"></span>
+                  B2C Policies
+                </div>
+                <ul class="mtt-list">
+                  <li><span class="mtt-icon">🔑</span><span>SignIn</span></li>
+                  <li><span class="mtt-icon">🛡️</span><span>SignIn MFA</span></li>
+                  <li><span class="mtt-icon">⚡</span><span>SignIn No MFA</span></li>
+                  <li><span class="mtt-icon">🔒</span><span>Change Password</span></li>
+                  <li><span class="mtt-icon">🔄</span><span>Forgot Password</span></li>
+                  <li><span class="mtt-icon">✉️</span><span>Invite Password Set</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="meta-pill"><div class="val">1A</div><div class="lbl">Custom IEF</div></div>
+          </div>
+        </div>
+      </div>
+    
+      <!-- Tiles -->
+      <div class="home-body">
+        <div class="section-head">
+          <span class="section-title">Authentication Flows</span>
+          <span class="section-rule"></span>
+          <span class="section-count">6 prototypes</span>
+        </div>
+    
+        <div class="tiles-grid">
+              <!-- 5. BFF + Phone -->
+                <div class="tile tile-email-collect">
+                <div class="tile-inner">
+                    <div class="tile-icon">📱</div>
+                    <div class="tile-badge bff">BFF / SPA</div>
+                    <h2>Sign In — No MFA + Phone Update</h2>
+                    <p>BFF demo app pattern. Post-auth phone collection via Graph API. Updates MFA phone number and re-authenticates with MFA.</p>
+                    <div class="policy-label" id="label-nomfa-bff"></div>
+
+                    <div class="policy-select-row">
+                    <label for="bff-policy-select" class="field-label">Policy</label>
+                    <select id="bff-policy-select" class="policy-select"></select>
+                    </div>
+
+                    <div class="email-collect-row">
+                    <label for="bff-email-input" class="field-label">Email</label>
+                    <input
+                        type="email"
+                        id="bff-email-input"
+                        class="email-collect-input"
+                        list="bff-email-options"
+                        placeholder="Type an email or pick one below"
+                        autocomplete="off"
+                    />
+                    <datalist id="bff-email-options"></datalist>
+                    <div class="email-collect-hint" id="bff-email-hint"></div>
+                    </div>
+                </div>
+                <div class="tile-footer-row">
+                    <button type="button" class="tile-launch tile-launch-btn" onclick="submitBffEmail()">Launch flow</button>
+                    <span class="tile-arrow">↗</span>
+                </div>
+                </div>
+        </div><!-- /tiles-grid -->
+      </div><!-- /home-body -->
+    
+      <!-- Footer -->
+      <footer class="home-footer">
+        <div class="home-footer-inner">
+          <div class="home-footer-left">
+            <span class="footer-brand">EFM Identity Portal</span>
+            <span class="footer-sep"></span>
+            <span class="footer-copy">EFM-DIGIMOD · Identity Team · Non-Production</span>
+          </div>
+          <div class="footer-right">
+            <span class="footer-dot"></span>
+            efmnonprod.b2clogin.com
+          </div>
+        </div>
+      </footer>
+    
+    </div><!-- /home-view -->
+    
+    <!-- ══════════════════════════════════════════
+         INVITE VIEW  (driver e-mail link: progress + friendly errors)
+    ══════════════════════════════════════════ -->
+    <div id="invite-view" class="view">
+      <div class="invite-card">
+        <div id="invite-spinner" class="invite-spinner"></div>
+        <h2 id="invite-title"></h2>
+        <p id="invite-message"></p>
+        <div class="invite-actions">
+          <button id="invite-btn-signin"  class="btn btn-primary" style="display:none" onclick="inviteGoToSignIn()">Go to sign in</button>
+          <button id="invite-btn-retry"   class="btn btn-primary" style="display:none" onclick="window._retryInvite && window._retryInvite()">Try again</button>
+          <button id="invite-btn-signout" class="btn btn-danger"  style="display:none" onclick="signOut()">Sign out</button>
+        </div>
+      </div>
+    </div><!-- /invite-view -->
+
+    <!-- ══════════════════════════════════════════
+         LANDING VIEW  (post-auth)
+    ══════════════════════════════════════════ -->
+    <div id="landing-view" class="view">
+    
+      <nav class="nav">
+        <div class="nav-brand">EFM Portal</div>
+        <div class="nav-spacer"></div>
+        <div class="nav-actions">
+          <button class="btn btn-primary change-pass-btn" onclick="changePassword()">🔒 Change Password</button>
+          <button class="btn btn-danger"  onclick="signOut()">↩ Sign Out</button>
+          
+        </div>
+      </nav>
+    
+      <main class="landing-main">
+    
+        <!-- Welcome card -->
+        <div class="welcome-card">
+          <div class="avatar">👤</div>
+          <div class="welcome-body">
+            <div class="greeting">Authenticated</div>
+            <h2 id="user-name">Loading…</h2>
+            <div class="user-email"   id="user-email"></div>
+            <div class="session-info" id="session-info"></div>
+            <div class="action-grid">
+              <button class="btn btn-primary" onclick="goToEEEApp()">Partner site</button>
+             <!--<button class="btn btn-primary change-pass-btn" onclick="changePassword()">🔒 Change Password</button>
+             <button class="btn btn-danger"  onclick="signOut()">↩ Sign Out</button>
+             <button class="btn btn-primary change-pass-btn" onclick="goToEntraApp()">Access Partner site EID dev</button>-->
+          </div>
+          </div>
+          
+        </div>
+    
+        <!-- Phone update panel (BFF flow) -->
+        <div class="token-panel phone-panel" id="phone-panel" style="display:none">
+          <h3>// Update MFA Phone</h3>
+          <div class="phone-edit-row">
+            <span class="claim-key">Mobile Phone</span>
+            <div class="phone-input-group">
+              <input
+                type="tel"
+                id="phone-input"
+                class="phone-input"
+                placeholder="+1 (555) 000-0000"
+                autocomplete="tel"
+                maxlength="17"
+              />
+              <button
+                id="btn-save-phone"
+                class="btn-save-phone"
+                disabled
+                onclick="updatePhoneAndSignInMFA()"
+              >
+                📱 Save &amp; Sign In with MFA
+              </button>
+            </div>
+            <div class="phone-hint" id="phone-hint"></div>
+          </div>
+        </div>
+    
+        <!-- Session Claims panel -->
+        <div class="token-panel">
+          <h3>// Session Claims</h3>
+          <div id="claims-list"></div>
+        </div>
+    
+        <!-- BFF Profile panel -->
+        <div class="token-panel" id="profile-panel"></div>
+    
+      </main>
+    </div><!-- /landing-view -->
+    
+    <script src="js/config.js"></script>
+    <script src="js/logger.js"></script>
+    <script src="js/invite.js"></script>
+    <script src="js/app.js"></script>
+    </body>
+    </html>
