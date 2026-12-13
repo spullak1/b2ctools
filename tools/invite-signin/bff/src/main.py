@@ -33,6 +33,9 @@ from models import UserProfile,PhoneUpdateRequest
 from invite_routes import router as invite_router, invite_error_response   # NEW
 from invites import InviteError                                            # NEW
 import re
+from fastapi import Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 def get_log_level(value, default=logging.INFO):
     return getattr(logging, value, default)
@@ -196,6 +199,22 @@ async def log_requests(request: Request, call_next):
             request.url.path
         )
         raise
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(
+    request: Request,
+    exc: RequestValidationError
+):
+    logger.error(
+        "422 VALIDATION ERROR path=%s errors=%s",
+        request.url.path,
+        exc.errors()
+    )
+
+    return JSONResponse(
+        status_code=422,
+        content={"detail": exc.errors()}
+    )
 
 # ── Invitation service (NEW) ──────────────────────────────────────────────────
 app.include_router(invite_router)

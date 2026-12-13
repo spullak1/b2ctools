@@ -120,27 +120,27 @@ function renderLanding(account) {
   });
 
   showView("landing-view");
-  // At the bottom of the existing renderLanding(), add:
   console.log("renderLanding  showPanel: ",{showPanel});
  
-
-  // Retrieve the stored value
-  if (showPanel === "true")
+   if (showPanel)
   {
-    console.log("showPanel .....:", showPanel);
-    renderProfilePanel("loading");
-
-    fetchProfile()
-      .then(profile => {
-        Logger.info("BFF_PROFILE_LOADED", { oid: profile.oid });
-        renderProfilePanel("success", profile);
-        renderPhonePanel("success", profile);
-      })
-      .catch(err => {
-        Logger.error("BFF_PROFILE_FAILED", { error: err.message });
-        renderProfilePanel("error", null, err.message);
-      });
-  }
+        console.log("showPanel .....:", showPanel);
+         Logger.info("BFF_PROFILE_LOADING", {
+          showPanel,
+          username: account.username
+        });
+        renderProfilePanel("loading");
+        fetchProfile()
+          .then(profile => {
+            Logger.info("BFF_PROFILE_LOADED", { oid: profile.oid });
+              renderProfilePanel("success", profile);
+              renderPhonePanel("success", profile);
+          })
+          .catch(err => {
+            Logger.error("BFF_PROFILE_FAILED", { error: err.message });
+            renderProfilePanel("error", null, err.message);
+          });
+      }
 }
 
 function renderPhonePanel(state, profile = null, errorMsg = "") {
@@ -152,10 +152,6 @@ function renderPhonePanel(state, profile = null, errorMsg = "") {
   window._originalPhone = profile.phone?.mobile_phone_mfa || "";
   phoneInput.value = window._originalPhone;
   phonePanel.style.display = "";   // reveal panel
-
-  // Store original phone for rollback reference
-  window._originalPhone = null;
-  // Wire up live validation
   phoneInput.addEventListener("input", () => {
     const { valid, hint } = validatePhone(phoneInput.value);
     phoneHint.textContent = hint;
@@ -241,8 +237,6 @@ function validateEmail(raw) {
   return { valid: true, hint: "✓ Valid email" };
 }
 
-
-
 async function changePassword() {
   const accounts = msalInstance.getAllAccounts();
   const hint     = accounts[0]?.username;
@@ -250,7 +244,7 @@ async function changePassword() {
 
   try {
     await msalInstance.loginRedirect({
-      authority:     authority(B2C_CONFIG.policies.passwordChange),
+      authority:     authority("B2C_1A_PasswordChange"),
       scopes:        B2C_CONFIG.scopes,
       loginHint:     hint,
       //prompt:        "login",
@@ -261,7 +255,6 @@ async function changePassword() {
     showToast(`Password change failed: ${err.message}`, "error");
   }
 }
-
 async function signOut() {
   const accounts = msalInstance.getAllAccounts();
   const account  = accounts[0];
@@ -283,8 +276,6 @@ async function signOut() {
     showToast("Sign-out failed", "error");
   }
 }
-
-
 // ── Phone validation ──────────────────────────────────────────────────────
 async function bffFetch(path, options = {}) {
   const token = await getBffAccessToken();
@@ -311,12 +302,8 @@ async function bffFetch(path, options = {}) {
   return resp.json();
 }
 
-/*async function fetchBffProfile() {
-  return bffFetch("/api/profile");
-}*/
 // Accepts: +15551234567 | (555) 123-4567 | 555-123-4567 | 5551234567
 const US_PHONE_RE = /^\+?1?\s*[-.]?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$/;
-
 function normalizePhone(raw) {
   // Strip everything except digits
   const digits = raw.replace(/\D/g, "");
@@ -325,7 +312,6 @@ function normalizePhone(raw) {
   if (digits.length === 11 && digits[0] === "1") return `+${digits}`;
   return null;
 }
-
 function validatePhone(raw) {
   if (!raw || !raw.trim()) return { valid: false, hint: "Phone number is required." };
   if (!US_PHONE_RE.test(raw.trim())) {
@@ -335,8 +321,6 @@ function validatePhone(raw) {
   if (!normalized) return { valid: false, hint: "Could not parse number — check digits." };
   return { valid: true, hint: "✓ Valid US/CA number", normalized };
 }
-
-
 async function updatePhoneAndSignInMFA() {
   const phoneInput = document.getElementById("phone-input");
   const saveBtn    = document.getElementById("btn-save-phone");
@@ -360,18 +344,15 @@ async function updatePhoneAndSignInMFA() {
     Logger.info("PHONE_UPDATE_SUCCESS", { normalized });
     showToast("Phone updated — redirecting to MFA…", "success");
     const account = msalInstance.getAllAccounts()[0];
-    // BFF confirmed Graph update → kick off MFA sign-in with new number
-
-      // 4. Log correctly using a template literal or direct variable
+     // 4. Log correctly using a template literal or direct variable
       Logger.info(`Account Name : ${account.username}`);
       console.log("Full MSAL Account Object:", account);
-      const result = await msalInstance.loginPopup({
-       authority:  authority(B2C_CONFIG.policies.mfa),
+      const result = await msalInstance.loginRedirect({
+       authority:  authority(B2C_CONFIG.policies.SecondAndRegularLogin),
        scopes:     B2C_CONFIG.scopes,
        loginHint:  account?.username || account?.idTokenClaims?.email,
        prompt: 'login',
       });
-      // ← resolves when user completes login in popup
       bootstrap();   
   } catch (err) {
     Logger.error("PHONE_UPDATE_FAILED", { error: err.message });
@@ -384,8 +365,6 @@ async function updatePhoneAndSignInMFA() {
     showToast(`Phone update failed: ${err.message}`, "error");
   }
 }
-
-
 async function goToEntraApp() {
     const userEmail = document.getElementById("user-email").innerText;
     const url =
@@ -407,20 +386,11 @@ async function goToEEEApp() {
         || account?.idTokenClaims?.preferred_username
         || account?.username;
       const currentPage = window.location.href;
-
-      
       const domainHint = getDomainHintFromEmail(email);
-      //const url = "http://localhost:3095/dashboard?domain_hint="+ encodeURIComponent(domainHint) +"&login_hint="+encodeURIComponent(email);
       const url = `http://localhost:3095/dashboard?domain_hint=+ ${encodeURIComponent(domainHint)}&origin=+${encodeURIComponent(currentPage)}`;
-      // Fallback used to route through CIAM's federation trust straight to B2C
-      //const url = "http://localhost:3095/dashboard?domain_hint=dev.ehi.com&login_hint="+encodeURIComponent(userEmail) 
-      //const url = "http://localhost:3095/dashboard?domain_hint=efmnonprod.b2clogin.com"          
-      //https://efmnonprod.b2clogin.com/efmnonprod.onmicrosoft.com/b2c_1a_ciamfederation/v2.0/.well-known/openid-configuration
-      //https://efmnonprod.b2clogin.com/efmnonprod.onmicrosoft.com/b2c_1a_signinnomfa/v2.0/.well-known/openid-configuration
       console.log("goToEEEApp --->"+url)
       window.location.href = url;
 }
-
 function getDomainHintFromEmail(email) {
   if (!email || !email.includes("@")) {
     // No usable email — fall back to B2C rather than guessing
@@ -431,12 +401,10 @@ function getDomainHintFromEmail(email) {
     .some(known => known.toLowerCase() === domain);
   return isKnownFederatedDomain ? domain : B2C_FALLBACK_DOMAIN_HINT;
 }
-
 /* ═══════════════════════════════════════════════════════════
    Driver invitation flow (NEW)
    Helpers live in js/invite.js; this part touches MSAL + the DOM.
 ═══════════════════════════════════════════════════════════ */
-
 const pendingInvite = InviteFlow.makePending(window.localStorage);
 
 function renderInviteView({ title, message, busy = false, actions = [] }) {
@@ -447,12 +415,10 @@ function renderInviteView({ title, message, busy = false, actions = [] }) {
     document.getElementById(`invite-btn-${a}`).style.display = actions.includes(a) ? "" : "none");
   showView("invite-view");
 }
-
 function inviteGoToSignIn() {
   history.replaceState({}, document.title, "/");
   showView("home-view");
 }
-
 /* Step 1: driver clicked the e-mail link -> hint from BFF -> MSAL starts InvitePasswordSet */
 async function beginInvite(inviteId) {
   if (!inviteId) {
@@ -471,7 +437,6 @@ async function beginInvite(inviteId) {
                        actions: d.action === "signin" ? ["signin"] : d.action === "retry" ? ["retry"] : [] });
     return;
   }
-
   pendingInvite.save(inviteId);                      // survives the B2C round-trip
   history.replaceState({}, document.title, "/");     // keep the invite id out of history / referrers
   Logger.info("INVITE_REDIRECT_TO_B2C", { policy: B2C_CONFIG.invite.policy });
@@ -488,7 +453,6 @@ async function beginInvite(inviteId) {
     renderInviteView({ title: "We couldn't start your sign-in", message: err.message, actions: ["signin"] });
   }
 }
-
 /* Step 2: back from B2C with tokens cached by MSAL -> tell the BFF (consumes the invite) */
 async function finishInvite(result) {
   const inviteId = pendingInvite.read();
@@ -516,19 +480,15 @@ async function finishInvite(result) {
   showToast("Signed in, but we couldn't finalize your invitation. Contact support if this repeats.", "error");
   return "degraded";
 }
-
 /* ═══════════════════════════════════════════════════════════
    Bootstrap — runs on every page load
 ═══════════════════════════════════════════════════════════ */
-
 async function bootstrap() {
   const loader = document.getElementById("loading");
   Logger.info("APP_BOOTSTRAP", { correlationId: Logger.correlationId });
-
   try {
     /* Handle redirect callback from B2C */
     const result = await msalInstance.handleRedirectPromise();
-
     /* NEW: e-mail invite landing page (/invite?inv=...).  Only when we are NOT
        returning from B2C - a returning response is handled below as usual. */
     const route = InviteFlow.parseInviteRoute(window.location, B2C_CONFIG.invite.route);
@@ -552,17 +512,19 @@ async function bootstrap() {
       }
       /* (raw ID/access token logging removed - Logger.logAuthResult already logs masked values) */
       showchangepwbutton(savedchgpwdbutValue)
+       if (InviteFlow.isInviteResponse( result.idTokenClaims,B2C_CONFIG.invite.policy)) {
+            const outcome = await finishInvite(result);
+            if (outcome === "blocked") return;
+            if (outcome === "ok") {
+                showPanel = false;
+                sessionStorage.removeItem("showPanelValue");
+                Logger.info("INVITE_PROFILE_ENABLED", {
+                    showPanel
+                });
+            }
+        }
 
-      /* NEW: returning from the InvitePasswordSet journey -> consume the invite */
-      if (InviteFlow.isInviteResponse(result.idTokenClaims, B2C_CONFIG.invite.policy)) {
-        console.log("InvitePasswordSet journey -> consume the inviteisInviteResponse ",{showPanel});
-        const outcome = await finishInvite(result);
-        if (outcome === "blocked") return;
-        showPanel = true; 
-        console.log("Not blocked  InvitePasswordSet journey -> consume the inviteisInviteResponse ",{showPanel});
-      }
-    }
-      
+    }   
     /* Check for existing session */
     const accounts = msalInstance.getAllAccounts();
     if (accounts.length > 0) {
@@ -715,7 +677,6 @@ function populateBffTileControls() {
       datalist.appendChild(opt);
     });
   }
-
   // Policy choices
   const policySelect = document.getElementById("bff-policy-select");
   if (policySelect) {
@@ -732,6 +693,5 @@ function populateBffTileControls() {
     }
   }
 }
-
 populateBffTileControls();
 bootstrap();

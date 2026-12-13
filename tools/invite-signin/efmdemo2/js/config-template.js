@@ -8,7 +8,7 @@ const B2C_CONFIG = {
 
     policies: {
         SecondAndRegularLogin: "{{SIGNIN_POLICY}}",
-        PasswordChange: "{{PASSWORD_CHANGE_POLICY}}"
+        
     },
 
     invite: {
