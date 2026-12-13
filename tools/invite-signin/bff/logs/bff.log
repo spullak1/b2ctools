@@ -1,0 +1,130 @@
+2026-12-12 19:09:34,403 INFO     main - INFO TEST from main
+2026-12-12 19:09:34,403 INFO     invite_routes - INFO TEST from invite_routes
+2026-12-12 19:09:34,403 INFO     invites - INFO TEST from invites
+2026-12-12 19:09:34,403 INFO     auth - INFO TEST from auth
+2026-12-12 19:09:34,403 INFO     graph_client - INFO TEST from graph_client
+2026-12-12 19:09:34,404 DEBUG    __main__ - DEBUG logging enabled
+2026-12-12 19:09:34,404 INFO     __main__ - Application logging initialized
+2026-12-12 19:09:34,412 DEBUG    __main__ - DEBUG logging enabled
+2026-12-12 19:09:34,412 INFO     __main__ - Application starting
+2026-12-12 19:09:34,468 INFO     uvicorn.error - Will watch for changes in these directories: ['C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff']
+2026-12-12 19:09:34,469 INFO     uvicorn.error - Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-12 19:09:34,470 INFO     uvicorn.error - Started reloader process [26612] using WatchFiles
+2026-12-12 19:09:35,432 INFO     main - INFO TEST from main
+2026-12-12 19:09:35,433 INFO     invite_routes - INFO TEST from invite_routes
+2026-12-12 19:09:35,433 INFO     invites - INFO TEST from invites
+2026-12-12 19:09:35,433 INFO     auth - INFO TEST from auth
+2026-12-12 19:09:35,433 INFO     graph_client - INFO TEST from graph_client
+2026-12-12 19:09:35,434 DEBUG    __mp_main__ - DEBUG logging enabled
+2026-12-12 19:09:35,434 INFO     __mp_main__ - Application logging initialized
+2026-12-12 19:09:35,495 DEBUG    asyncio - Using selector: SelectSelector
+2026-12-12 19:09:35,544 INFO     main - INFO TEST from main
+2026-12-12 19:09:35,544 INFO     invite_routes - INFO TEST from invite_routes
+2026-12-12 19:09:35,544 INFO     invites - INFO TEST from invites
+2026-12-12 19:09:35,545 INFO     auth - INFO TEST from auth
+2026-12-12 19:09:35,545 INFO     graph_client - INFO TEST from graph_client
+2026-12-12 19:09:35,545 DEBUG    main - DEBUG logging enabled
+2026-12-12 19:09:35,545 INFO     main - Application logging initialized
+2026-12-12 19:09:35,550 INFO     uvicorn.error - Started server process [29420]
+2026-12-12 19:09:35,551 INFO     uvicorn.error - Waiting for application startup.
+2026-12-12 19:09:35,551 INFO     uvicorn.error - Application startup complete.
+2026-12-12 19:16:21,263 WARNING  uvicorn.error - WatchFiles detected changes in 'src\main.py'. Reloading...
+2026-12-12 19:16:26,040 INFO     uvicorn.error - Shutting down
+2026-12-12 19:16:26,142 INFO     uvicorn.error - Waiting for application shutdown.
+2026-12-12 19:16:26,142 INFO     uvicorn.error - Application shutdown complete.
+2026-12-12 19:16:26,142 INFO     uvicorn.error - Finished server process [29420]
+2026-12-12 19:16:27,111 INFO     main - INFO TEST from main
+2026-12-12 19:16:27,111 INFO     invite_routes - INFO TEST from invite_routes
+2026-12-12 19:16:27,111 INFO     invites - INFO TEST from invites
+2026-12-12 19:16:27,111 INFO     auth - INFO TEST from auth
+2026-12-12 19:16:27,112 INFO     graph_client - INFO TEST from graph_client
+2026-12-12 19:16:27,112 DEBUG    __mp_main__ - DEBUG logging enabled
+2026-12-12 19:16:27,112 INFO     __mp_main__ - Application logging initialized
+2026-12-12 19:16:27,165 DEBUG    asyncio - Using selector: SelectSelector
+2026-12-12 19:16:27,219 INFO     main - INFO TEST from main
+2026-12-12 19:16:27,220 INFO     invite_routes - INFO TEST from invite_routes
+2026-12-12 19:16:27,220 INFO     invites - INFO TEST from invites
+2026-12-12 19:16:27,220 INFO     auth - INFO TEST from auth
+2026-12-12 19:16:27,220 INFO     graph_client - INFO TEST from graph_client
+2026-12-12 19:16:27,220 DEBUG    main - DEBUG logging enabled
+2026-12-12 19:16:27,221 INFO     main - Application logging initialized
+2026-12-12 19:16:27,227 INFO     uvicorn.error - Started server process [15664]
+2026-12-12 19:16:27,227 INFO     uvicorn.error - Waiting for application startup.
+2026-12-12 19:16:27,228 INFO     uvicorn.error - Application startup complete.
+2026-12-12 19:16:48,166 INFO     main - REQUEST START method=OPTIONS path=/api/invites/hint
+2026-12-12 19:16:48,167 INFO     main - REQUEST END method=OPTIONS path=/api/invites/hint status=200 duration=1.13ms
+2026-12-12 19:16:48,168 INFO     uvicorn.access - 127.0.0.1:52294 - "OPTIONS /api/invites/hint HTTP/1.1" 200
+2026-12-12 19:16:48,171 INFO     main - REQUEST START method=POST path=/api/invites/hint
+2026-12-12 19:16:48,285 INFO     invite_routes - Hint issued ref=f151ba5573 jti=0e7114f7-920b-4f87-93cb-fe0177227731 count=4
+2026-12-12 19:16:48,286 INFO     main - REQUEST END method=POST path=/api/invites/hint status=200 duration=115.37ms
+2026-12-12 19:16:48,287 INFO     uvicorn.access - 127.0.0.1:52294 - "POST /api/invites/hint HTTP/1.1" 200
+2026-12-12 19:17:15,881 INFO     main - REQUEST START method=OPTIONS path=/api/invites/complete
+2026-12-12 19:17:15,884 INFO     main - REQUEST END method=OPTIONS path=/api/invites/complete status=200 duration=2.69ms
+2026-12-12 19:17:15,885 INFO     uvicorn.access - 127.0.0.1:64994 - "OPTIONS /api/invites/complete HTTP/1.1" 200
+2026-12-12 19:17:15,889 INFO     main - REQUEST START method=POST path=/api/invites/complete
+2026-12-12 19:17:15,891 INFO     main - REQUEST END method=POST path=/api/invites/complete status=403 duration=1.87ms
+2026-12-12 19:17:15,891 INFO     uvicorn.access - 127.0.0.1:64994 - "POST /api/invites/complete HTTP/1.1" 403
+2026-12-12 19:32:49,349 INFO     main - REQUEST START method=OPTIONS path=/api/invites/hint
+2026-12-12 19:32:49,350 INFO     main - REQUEST END method=OPTIONS path=/api/invites/hint status=200 duration=1.15ms
+2026-12-12 19:32:49,352 INFO     uvicorn.access - 127.0.0.1:52285 - "OPTIONS /api/invites/hint HTTP/1.1" 200
+2026-12-12 19:32:49,356 INFO     main - REQUEST START method=POST path=/api/invites/hint
+2026-12-12 19:32:49,375 INFO     invite_routes - Hint issued ref=f151ba5573 jti=adda1110-c926-44a5-8498-8363cc2f175a count=5
+2026-12-12 19:32:49,377 INFO     main - REQUEST END method=POST path=/api/invites/hint status=200 duration=20.88ms
+2026-12-12 19:32:49,377 INFO     uvicorn.access - 127.0.0.1:52285 - "POST /api/invites/hint HTTP/1.1" 200
+2026-12-12 19:35:06,548 INFO     main - REQUEST START method=OPTIONS path=/api/invites/complete
+2026-12-12 19:35:06,549 INFO     main - REQUEST END method=OPTIONS path=/api/invites/complete status=200 duration=1.26ms
+2026-12-12 19:35:06,549 INFO     uvicorn.access - 127.0.0.1:53384 - "OPTIONS /api/invites/complete HTTP/1.1" 200
+2026-12-12 19:35:06,552 INFO     main - REQUEST START method=POST path=/api/invites/complete
+2026-12-12 19:35:06,554 INFO     main - REQUEST END method=POST path=/api/invites/complete status=403 duration=2.09ms
+2026-12-12 19:35:06,555 INFO     uvicorn.access - 127.0.0.1:53384 - "POST /api/invites/complete HTTP/1.1" 403
+2026-12-12 19:50:18,135 INFO     uvicorn.error - Shutting down
+2026-12-12 19:50:18,242 INFO     uvicorn.error - Waiting for application shutdown.
+2026-12-12 19:50:18,243 INFO     uvicorn.error - Application shutdown complete.
+2026-12-12 19:50:18,243 INFO     uvicorn.error - Finished server process [15664]
+2026-12-12 19:50:18,484 INFO     uvicorn.error - Stopping reloader process [26612]
+2026-12-12 19:50:22,534 INFO     main - INFO TEST from main
+2026-12-12 19:50:22,534 INFO     invite_routes - INFO TEST from invite_routes
+2026-12-12 19:50:22,534 INFO     invites - INFO TEST from invites
+2026-12-12 19:50:22,535 INFO     auth - INFO TEST from auth
+2026-12-12 19:50:22,535 INFO     graph_client - INFO TEST from graph_client
+2026-12-12 19:50:22,535 DEBUG    __main__ - DEBUG logging enabled
+2026-12-12 19:50:22,535 INFO     __main__ - Application logging initialized
+2026-12-12 19:50:22,541 DEBUG    __main__ - DEBUG logging enabled
+2026-12-12 19:50:22,542 INFO     __main__ - Application starting
+2026-12-12 19:50:22,643 INFO     uvicorn.error - Will watch for changes in these directories: ['C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff']
+2026-12-12 19:50:22,643 INFO     uvicorn.error - Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-12 19:50:22,644 INFO     uvicorn.error - Started reloader process [26332] using WatchFiles
+2026-12-12 19:50:23,616 INFO     main - INFO TEST from main
+2026-12-12 19:50:23,617 INFO     invite_routes - INFO TEST from invite_routes
+2026-12-12 19:50:23,617 INFO     invites - INFO TEST from invites
+2026-12-12 19:50:23,617 INFO     auth - INFO TEST from auth
+2026-12-12 19:50:23,617 INFO     graph_client - INFO TEST from graph_client
+2026-12-12 19:50:23,618 DEBUG    __mp_main__ - DEBUG logging enabled
+2026-12-12 19:50:23,618 INFO     __mp_main__ - Application logging initialized
+2026-12-12 19:50:23,706 DEBUG    asyncio - Using selector: SelectSelector
+2026-12-12 19:50:23,855 INFO     main - INFO TEST from main
+2026-12-12 19:50:23,855 INFO     invite_routes - INFO TEST from invite_routes
+2026-12-12 19:50:23,855 INFO     invites - INFO TEST from invites
+2026-12-12 19:50:23,855 INFO     auth - INFO TEST from auth
+2026-12-12 19:50:23,856 INFO     graph_client - INFO TEST from graph_client
+2026-12-12 19:50:23,856 DEBUG    main - DEBUG logging enabled
+2026-12-12 19:50:23,856 INFO     main - Application logging initialized
+2026-12-12 19:50:23,862 INFO     uvicorn.error - Started server process [9032]
+2026-12-12 19:50:23,862 INFO     uvicorn.error - Waiting for application startup.
+2026-12-12 19:50:23,862 INFO     uvicorn.error - Application startup complete.
+2026-12-12 19:51:26,711 INFO     main - REQUEST START method=OPTIONS path=/api/invites/hint
+2026-12-12 19:51:26,712 INFO     main - REQUEST END method=OPTIONS path=/api/invites/hint status=200 duration=1.14ms
+2026-12-12 19:51:26,713 INFO     uvicorn.access - 127.0.0.1:63041 - "OPTIONS /api/invites/hint HTTP/1.1" 200
+2026-12-12 19:51:26,718 INFO     main - REQUEST START method=POST path=/api/invites/hint
+2026-12-12 19:51:26,801 INFO     invite_routes - Hint issued ref=f151ba5573 jti=24bd36ff-4fb3-447a-b375-a34a75af2707 count=6
+2026-12-12 19:51:26,803 INFO     main - REQUEST END method=POST path=/api/invites/hint status=200 duration=85.46ms
+2026-12-12 19:51:26,804 INFO     uvicorn.access - 127.0.0.1:63041 - "POST /api/invites/hint HTTP/1.1" 200
+2026-12-12 19:51:54,771 INFO     main - REQUEST START method=OPTIONS path=/api/invites/complete
+2026-12-12 19:51:54,771 INFO     main - REQUEST END method=OPTIONS path=/api/invites/complete status=200 duration=0.80ms
+2026-12-12 19:51:54,772 INFO     uvicorn.access - 127.0.0.1:64819 - "OPTIONS /api/invites/complete HTTP/1.1" 200
+2026-12-12 19:51:54,775 INFO     main - REQUEST START method=POST path=/api/invites/complete
+2026-12-12 19:51:55,135 INFO     invite_routes - info complete_invite.......entering
+2026-12-12 19:51:55,135 DEBUG    invite_routes - debug complete_invite.......entering
+2026-12-12 19:51:55,144 INFO     invite_routes - Invite completed ref=f151ba5573 newly=True policy=B2C_1A_InvitePasswordSet_Test
+2026-12-12 19:51:55,145 INFO     main - REQUEST END method=POST path=/api/invites/complete status=200 duration=369.46ms
+2026-12-12 19:51:55,145 INFO     uvicorn.access - 127.0.0.1:64819 - "POST /api/invites/complete HTTP/1.1" 200
