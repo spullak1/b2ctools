@@ -555,11 +555,14 @@ async function bootstrap() {
 
       /* NEW: returning from the InvitePasswordSet journey -> consume the invite */
       if (InviteFlow.isInviteResponse(result.idTokenClaims, B2C_CONFIG.invite.policy)) {
+        console.log("InvitePasswordSet journey -> consume the inviteisInviteResponse ",{showPanel});
         const outcome = await finishInvite(result);
         if (outcome === "blocked") return;
+        showPanel = true; 
+        console.log("Not blocked  InvitePasswordSet journey -> consume the inviteisInviteResponse ",{showPanel});
       }
     }
-
+      
     /* Check for existing session */
     const accounts = msalInstance.getAllAccounts();
     if (accounts.length > 0) {

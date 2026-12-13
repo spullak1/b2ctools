@@ -1,6 +1,0 @@
-{
-  "name": "efm-invite-spa-tests",
-  "private": true,
-  "scripts": { "test": "node --test" },
-  "devDependencies": { "jsdom": "^24.1.0" }
-}

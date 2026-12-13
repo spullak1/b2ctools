@@ -128,3 +128,329 @@
 2026-12-12 19:51:55,144 INFO     invite_routes - Invite completed ref=f151ba5573 newly=True policy=B2C_1A_InvitePasswordSet_Test
 2026-12-12 19:51:55,145 INFO     main - REQUEST END method=POST path=/api/invites/complete status=200 duration=369.46ms
 2026-12-12 19:51:55,145 INFO     uvicorn.access - 127.0.0.1:64819 - "POST /api/invites/complete HTTP/1.1" 200
+2026-12-12 20:29:37,572 INFO     main - REQUEST START method=OPTIONS path=/api/profile
+2026-12-12 20:29:37,576 INFO     main - REQUEST END method=OPTIONS path=/api/profile status=200 duration=5.40ms
+2026-12-12 20:29:37,578 INFO     uvicorn.access - 127.0.0.1:55073 - "OPTIONS /api/profile HTTP/1.1" 200
+2026-12-12 20:29:37,580 INFO     main - REQUEST START method=GET path=/api/profile
+2026-12-12 20:29:37,590 INFO     main - Profile fetch for oid=89829d3d-9633-430f-b152-bd3c53fc4797
+2026-12-12 20:29:37,594 DEBUG    httpx - load_ssl_context verify=True cert=None trust_env=True http2=False
+2026-12-12 20:29:37,599 DEBUG    httpx - load_verify_locations cafile='C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff\\.venv\\Lib\\site-packages\\certifi\\cacert.pem'
+2026-12-12 20:29:37,994 DEBUG    httpcore.connection - connect_tcp.started host='login.microsoftonline.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-12 20:29:38,041 DEBUG    httpcore.connection - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED3BB8C0>
+2026-12-12 20:29:38,041 DEBUG    httpcore.connection - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000192ED34EB10> server_hostname='login.microsoftonline.com' timeout=5.0
+2026-12-12 20:29:38,089 DEBUG    httpcore.connection - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED38DF90>
+2026-12-12 20:29:38,090 DEBUG    httpcore.http11 - send_request_headers.started request=<Request [b'POST']>
+2026-12-12 20:29:38,091 DEBUG    httpcore.http11 - send_request_headers.complete
+2026-12-12 20:29:38,091 DEBUG    httpcore.http11 - send_request_body.started request=<Request [b'POST']>
+2026-12-12 20:29:38,091 DEBUG    httpcore.http11 - send_request_body.complete
+2026-12-12 20:29:38,091 DEBUG    httpcore.http11 - receive_response_headers.started request=<Request [b'POST']>
+2026-12-12 20:29:38,319 DEBUG    httpcore.http11 - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Cache-Control', b'no-store, no-cache'), (b'Pragma', b'no-cache'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Expires', b'-1'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains'), (b'X-Content-Type-Options', b'nosniff'), (b'x-ms-clientdata', b'e|||microsoftonline.com|none'), (b'P3P', b'CP="DSP CUR OTPi IND OTRi ONL FIN"'), (b'x-ms-request-id', b'639b081a-aa3c-4c70-949d-dbe8e0536c00'), (b'x-ms-ests-server', b'2.1.25611.11 - SCUS ProdSlices'), (b'x-ms-srs', b'1.P'), (b'Content-Security-Policy-Report-Only', b"object-src 'none'; base-uri 'self'; script-src 'self' 'nonce-atoa7HXfeFgYFPta8A2r5w' 'unsafe-inline' 'unsafe-eval' https://*.msauth.net https://*.msftauth.net https://*.msftauthimages.net https://*.msauthimages.net https://*.msidentity.com https://*.microsoftonline-p.com https://*.microsoftazuread-sso.com https://*.azureedge.net https://*.outlook.com https://*.office.com https://*.office365.com https://*.microsoft.com https://*.bing.com 'report-sample'; report-uri https://cspv2.core.microsoft/report/7290fd99-e070-4ee6-abdf-b2158190ceff/ESTS-UX-All"), (b'X-XSS-Protection', b'0'), (b'Set-Cookie', b'fpc=Alz_3qkeb59Hv5qJ6fnNQBKiwhpdAQAAABH6r-IOAAAA; expires=Tue, 12-Jan-2027 02:29:38 GMT; path=/; secure; HttpOnly; SameSite=None'), (b'Set-Cookie', b'x-ms-gateway-slice=estsfd; path=/; secure; samesite=none; httponly'), (b'Set-Cookie', b'stsservicecookie=estsfd; path=/; secure; samesite=none; httponly'), (b'Date', b'Sun, 13 Dec 2026 02:29:38 GMT'), (b'Content-Length', b'2409')])
+2026-12-12 20:29:38,320 INFO     httpx - HTTP Request: POST https://login.microsoftonline.com/477bae07-b9cc-424b-a0a2-d630a32e7b10/oauth2/v2.0/token "HTTP/1.1 200 OK"
+2026-12-12 20:29:38,320 DEBUG    httpcore.http11 - receive_response_body.started request=<Request [b'POST']>
+2026-12-12 20:29:38,320 DEBUG    httpcore.http11 - receive_response_body.complete
+2026-12-12 20:29:38,321 DEBUG    httpcore.http11 - response_closed.started
+2026-12-12 20:29:38,321 DEBUG    httpcore.http11 - response_closed.complete
+2026-12-12 20:29:38,322 DEBUG    httpcore.connection - close.started
+2026-12-12 20:29:38,322 DEBUG    httpcore.connection - close.complete
+2026-12-12 20:29:38,323 DEBUG    graph_client - Acquired new Graph token (expires_in=3599)
+2026-12-12 20:29:38,323 DEBUG    httpx - load_ssl_context verify=True cert=None trust_env=True http2=False
+2026-12-12 20:29:38,324 DEBUG    httpx - load_verify_locations cafile='C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff\\.venv\\Lib\\site-packages\\certifi\\cacert.pem'
+2026-12-12 20:29:38,568 DEBUG    httpcore.connection - connect_tcp.started host='graph.microsoft.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-12 20:29:38,605 DEBUG    httpcore.connection - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED38FC50>
+2026-12-12 20:29:38,606 DEBUG    httpcore.connection - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000192ED34ECC0> server_hostname='graph.microsoft.com' timeout=5.0
+2026-12-12 20:29:38,676 DEBUG    httpcore.connection - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED35F100>
+2026-12-12 20:29:38,676 DEBUG    httpcore.http11 - send_request_headers.started request=<Request [b'GET']>
+2026-12-12 20:29:38,676 DEBUG    httpcore.http11 - send_request_headers.complete
+2026-12-12 20:29:38,677 DEBUG    httpcore.http11 - send_request_body.started request=<Request [b'GET']>
+2026-12-12 20:29:38,677 DEBUG    httpcore.http11 - send_request_body.complete
+2026-12-12 20:29:38,677 DEBUG    httpcore.http11 - receive_response_headers.started request=<Request [b'GET']>
+2026-12-12 20:29:38,928 DEBUG    httpcore.http11 - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Cache-Control', b'no-cache'), (b'Transfer-Encoding', b'chunked'), (b'Content-Type', b'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8'), (b'Content-Encoding', b'gzip'), (b'Vary', b'Accept-Encoding'), (b'Strict-Transport-Security', b'max-age=31536000'), (b'request-id', b'032d391f-d29f-4cd3-8ea0-23e3d28ed292'), (b'client-request-id', b'032d391f-d29f-4cd3-8ea0-23e3d28ed292'), (b'x-ms-ags-diagnostic', b'{"ServerInfo":{"DataCenter":"Central US","Slice":"E","Ring":"4","ScaleUnit":"002","RoleInstance":"DS3PEPF0001BE35"}}'), (b'x-ms-resource-unit', b'1'), (b'OData-Version', b'4.0'), (b'Date', b'Sun, 13 Dec 2026 02:29:38 GMT')])
+2026-12-12 20:29:38,929 INFO     httpx - HTTP Request: GET https://graph.microsoft.com/v1.0/users/89829d3d-9633-430f-b152-bd3c53fc4797?%24select=id%2CdisplayName%2CgivenName%2Csurname%2Cmail%2CjobTitle%2Cdepartment%2CcompanyName%2CemployeeId%2CmobilePhone%2CbusinessPhones%2CmobilePhoneMFA "HTTP/1.1 200 OK"
+2026-12-12 20:29:38,932 DEBUG    httpcore.http11 - receive_response_body.started request=<Request [b'GET']>
+2026-12-12 20:29:38,933 DEBUG    httpcore.http11 - receive_response_body.complete
+2026-12-12 20:29:38,933 DEBUG    httpcore.http11 - response_closed.started
+2026-12-12 20:29:38,933 DEBUG    httpcore.http11 - response_closed.complete
+2026-12-12 20:29:38,933 DEBUG    httpcore.connection - close.started
+2026-12-12 20:29:38,933 DEBUG    httpcore.connection - close.complete
+2026-12-12 20:29:38,934 DEBUG    httpx - load_ssl_context verify=True cert=None trust_env=True http2=False
+2026-12-12 20:29:38,934 DEBUG    httpx - load_verify_locations cafile='C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff\\.venv\\Lib\\site-packages\\certifi\\cacert.pem'
+2026-12-12 20:29:39,182 DEBUG    httpcore.connection - connect_tcp.started host='graph.microsoft.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-12 20:29:39,213 DEBUG    httpcore.connection - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED35F5C0>
+2026-12-12 20:29:39,213 DEBUG    httpcore.connection - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000192ED34EC30> server_hostname='graph.microsoft.com' timeout=5.0
+2026-12-12 20:29:39,283 DEBUG    httpcore.connection - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED3CDA30>
+2026-12-12 20:29:39,283 DEBUG    httpcore.http11 - send_request_headers.started request=<Request [b'GET']>
+2026-12-12 20:29:39,284 DEBUG    httpcore.http11 - send_request_headers.complete
+2026-12-12 20:29:39,284 DEBUG    httpcore.http11 - send_request_body.started request=<Request [b'GET']>
+2026-12-12 20:29:39,284 DEBUG    httpcore.http11 - send_request_body.complete
+2026-12-12 20:29:39,284 DEBUG    httpcore.http11 - receive_response_headers.started request=<Request [b'GET']>
+2026-12-12 20:29:40,541 DEBUG    httpcore.http11 - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Transfer-Encoding', b'chunked'), (b'Content-Type', b'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8'), (b'Content-Encoding', b'gzip'), (b'Vary', b'Accept-Encoding'), (b'Strict-Transport-Security', b'max-age=31536000'), (b'request-id', b'79ac192e-4776-4726-af70-2ee0bc589d74'), (b'client-request-id', b'79ac192e-4776-4726-af70-2ee0bc589d74'), (b'x-ms-ags-diagnostic', b'{"ServerInfo":{"DataCenter":"Central US","Slice":"E","Ring":"4","ScaleUnit":"002","RoleInstance":"DS3PEPF00013D80"}}'), (b'OData-Version', b'4.0'), (b'Date', b'Sun, 13 Dec 2026 02:29:39 GMT')])
+2026-12-12 20:29:40,542 INFO     httpx - HTTP Request: GET https://graph.microsoft.com/v1.0/users/89829d3d-9633-430f-b152-bd3c53fc4797/authentication/phoneMethods/3179e48a-750b-4051-897c-87b9720928f7 "HTTP/1.1 200 OK"
+2026-12-12 20:29:40,542 DEBUG    httpcore.http11 - receive_response_body.started request=<Request [b'GET']>
+2026-12-12 20:29:40,542 DEBUG    httpcore.http11 - receive_response_body.complete
+2026-12-12 20:29:40,543 DEBUG    httpcore.http11 - response_closed.started
+2026-12-12 20:29:40,543 DEBUG    httpcore.http11 - response_closed.complete
+2026-12-12 20:29:40,543 DEBUG    httpcore.connection - close.started
+2026-12-12 20:29:40,544 DEBUG    httpcore.connection - close.complete
+2026-12-12 20:29:40,545 INFO     main - REQUEST END method=GET path=/api/profile status=200 duration=2964.77ms
+2026-12-12 20:29:40,545 INFO     uvicorn.access - 127.0.0.1:55073 - "GET /api/profile HTTP/1.1" 200
+2026-12-12 20:34:36,689 INFO     main - REQUEST START method=OPTIONS path=/api/invites/hint
+2026-12-12 20:34:36,689 INFO     main - REQUEST END method=OPTIONS path=/api/invites/hint status=200 duration=0.75ms
+2026-12-12 20:34:36,690 INFO     uvicorn.access - 127.0.0.1:59598 - "OPTIONS /api/invites/hint HTTP/1.1" 200
+2026-12-12 20:34:36,693 INFO     main - REQUEST START method=POST path=/api/invites/hint
+2026-12-12 20:34:36,703 INFO     main - REQUEST END method=POST path=/api/invites/hint status=410 duration=9.88ms
+2026-12-12 20:34:36,703 INFO     uvicorn.access - 127.0.0.1:59598 - "POST /api/invites/hint HTTP/1.1" 410
+2026-12-12 21:10:49,575 INFO     main - REQUEST START method=OPTIONS path=/api/profile
+2026-12-12 21:10:49,576 INFO     main - REQUEST END method=OPTIONS path=/api/profile status=200 duration=1.04ms
+2026-12-12 21:10:49,577 INFO     uvicorn.access - 127.0.0.1:64408 - "OPTIONS /api/profile HTTP/1.1" 200
+2026-12-12 21:10:49,579 INFO     main - REQUEST START method=GET path=/api/profile
+2026-12-12 21:10:49,802 INFO     main - Profile fetch for oid=89829d3d-9633-430f-b152-bd3c53fc4797
+2026-12-12 21:10:49,803 DEBUG    httpx - load_ssl_context verify=True cert=None trust_env=True http2=False
+2026-12-12 21:10:49,807 DEBUG    httpx - load_verify_locations cafile='C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff\\.venv\\Lib\\site-packages\\certifi\\cacert.pem'
+2026-12-12 21:10:50,063 DEBUG    httpcore.connection - connect_tcp.started host='graph.microsoft.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-12 21:10:50,135 DEBUG    httpcore.connection - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED362030>
+2026-12-12 21:10:50,135 DEBUG    httpcore.connection - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000192ED34F2F0> server_hostname='graph.microsoft.com' timeout=5.0
+2026-12-12 21:10:50,197 DEBUG    httpcore.connection - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED361F20>
+2026-12-12 21:10:50,198 DEBUG    httpcore.http11 - send_request_headers.started request=<Request [b'GET']>
+2026-12-12 21:10:50,198 DEBUG    httpcore.http11 - send_request_headers.complete
+2026-12-12 21:10:50,199 DEBUG    httpcore.http11 - send_request_body.started request=<Request [b'GET']>
+2026-12-12 21:10:50,199 DEBUG    httpcore.http11 - send_request_body.complete
+2026-12-12 21:10:50,199 DEBUG    httpcore.http11 - receive_response_headers.started request=<Request [b'GET']>
+2026-12-12 21:10:50,397 DEBUG    httpcore.http11 - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Cache-Control', b'no-cache'), (b'Transfer-Encoding', b'chunked'), (b'Content-Type', b'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8'), (b'Content-Encoding', b'gzip'), (b'Vary', b'Accept-Encoding'), (b'Strict-Transport-Security', b'max-age=31536000'), (b'request-id', b'c9c6ef1d-4ebc-4eb0-90bd-a00bd93d3577'), (b'client-request-id', b'c9c6ef1d-4ebc-4eb0-90bd-a00bd93d3577'), (b'x-ms-ags-diagnostic', b'{"ServerInfo":{"DataCenter":"Central US","Slice":"E","Ring":"4","ScaleUnit":"001","RoleInstance":"DS2PEPF0000114E"}}'), (b'x-ms-resource-unit', b'1'), (b'OData-Version', b'4.0'), (b'Date', b'Sun, 13 Dec 2026 03:10:50 GMT')])
+2026-12-12 21:10:50,397 INFO     httpx - HTTP Request: GET https://graph.microsoft.com/v1.0/users/89829d3d-9633-430f-b152-bd3c53fc4797?%24select=id%2CdisplayName%2CgivenName%2Csurname%2Cmail%2CjobTitle%2Cdepartment%2CcompanyName%2CemployeeId%2CmobilePhone%2CbusinessPhones%2CmobilePhoneMFA "HTTP/1.1 200 OK"
+2026-12-12 21:10:50,397 DEBUG    httpcore.http11 - receive_response_body.started request=<Request [b'GET']>
+2026-12-12 21:10:50,398 DEBUG    httpcore.http11 - receive_response_body.complete
+2026-12-12 21:10:50,398 DEBUG    httpcore.http11 - response_closed.started
+2026-12-12 21:10:50,398 DEBUG    httpcore.http11 - response_closed.complete
+2026-12-12 21:10:50,398 DEBUG    httpcore.connection - close.started
+2026-12-12 21:10:50,399 DEBUG    httpcore.connection - close.complete
+2026-12-12 21:10:50,399 DEBUG    httpx - load_ssl_context verify=True cert=None trust_env=True http2=False
+2026-12-12 21:10:50,400 DEBUG    httpx - load_verify_locations cafile='C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff\\.venv\\Lib\\site-packages\\certifi\\cacert.pem'
+2026-12-12 21:10:50,654 DEBUG    httpcore.connection - connect_tcp.started host='graph.microsoft.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-12 21:10:50,686 DEBUG    httpcore.connection - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192EC297D50>
+2026-12-12 21:10:50,687 DEBUG    httpcore.connection - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000192ED34F1D0> server_hostname='graph.microsoft.com' timeout=5.0
+2026-12-12 21:10:50,755 DEBUG    httpcore.connection - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192EC296750>
+2026-12-12 21:10:50,755 DEBUG    httpcore.http11 - send_request_headers.started request=<Request [b'GET']>
+2026-12-12 21:10:50,756 DEBUG    httpcore.http11 - send_request_headers.complete
+2026-12-12 21:10:50,756 DEBUG    httpcore.http11 - send_request_body.started request=<Request [b'GET']>
+2026-12-12 21:10:50,757 DEBUG    httpcore.http11 - send_request_body.complete
+2026-12-12 21:10:50,757 DEBUG    httpcore.http11 - receive_response_headers.started request=<Request [b'GET']>
+2026-12-12 21:10:51,531 DEBUG    httpcore.http11 - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Transfer-Encoding', b'chunked'), (b'Content-Type', b'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8'), (b'Content-Encoding', b'gzip'), (b'Vary', b'Accept-Encoding'), (b'Strict-Transport-Security', b'max-age=31536000'), (b'request-id', b'5a6a8f69-1229-425a-a05c-ae2b6a884924'), (b'client-request-id', b'5a6a8f69-1229-425a-a05c-ae2b6a884924'), (b'x-ms-ags-diagnostic', b'{"ServerInfo":{"DataCenter":"Central US","Slice":"E","Ring":"4","ScaleUnit":"001","RoleInstance":"DS2PEPF0000711B"}}'), (b'OData-Version', b'4.0'), (b'Date', b'Sun, 13 Dec 2026 03:10:50 GMT')])
+2026-12-12 21:10:51,532 INFO     httpx - HTTP Request: GET https://graph.microsoft.com/v1.0/users/89829d3d-9633-430f-b152-bd3c53fc4797/authentication/phoneMethods/3179e48a-750b-4051-897c-87b9720928f7 "HTTP/1.1 200 OK"
+2026-12-12 21:10:51,532 DEBUG    httpcore.http11 - receive_response_body.started request=<Request [b'GET']>
+2026-12-12 21:10:51,533 DEBUG    httpcore.http11 - receive_response_body.complete
+2026-12-12 21:10:51,535 DEBUG    httpcore.http11 - response_closed.started
+2026-12-12 21:10:51,536 DEBUG    httpcore.http11 - response_closed.complete
+2026-12-12 21:10:51,538 DEBUG    httpcore.connection - close.started
+2026-12-12 21:10:51,540 DEBUG    httpcore.connection - close.complete
+2026-12-12 21:10:51,542 INFO     main - REQUEST END method=GET path=/api/profile status=200 duration=1962.92ms
+2026-12-12 21:10:51,543 INFO     uvicorn.access - 127.0.0.1:64408 - "GET /api/profile HTTP/1.1" 200
+2026-12-12 21:13:20,542 INFO     main - REQUEST START method=POST path=/api/invites
+2026-12-12 21:13:20,565 INFO     invite_routes - Invite created ref=6d877a6835 oid=18fa2485-7039-43b0-b725-1bfb823c5003 expires_at=1797390800
+2026-12-12 21:13:20,567 INFO     main - REQUEST END method=POST path=/api/invites status=201 duration=25.49ms
+2026-12-12 21:13:20,568 INFO     uvicorn.access - 127.0.0.1:65520 - "POST /api/invites HTTP/1.1" 201
+2026-12-12 21:13:40,587 INFO     main - REQUEST START method=POST path=/api/invites
+2026-12-12 21:13:40,608 INFO     invite_routes - Invite created ref=69452157f7 oid=8541eac4-a24f-42b3-ba3c-61917322609b expires_at=1797390820
+2026-12-12 21:13:40,610 INFO     main - REQUEST END method=POST path=/api/invites status=201 duration=22.86ms
+2026-12-12 21:13:40,610 INFO     uvicorn.access - 127.0.0.1:62400 - "POST /api/invites HTTP/1.1" 201
+2026-12-12 21:14:25,579 INFO     main - REQUEST START method=OPTIONS path=/api/invites/hint
+2026-12-12 21:14:25,580 INFO     main - REQUEST END method=OPTIONS path=/api/invites/hint status=200 duration=0.73ms
+2026-12-12 21:14:25,581 INFO     uvicorn.access - 127.0.0.1:64513 - "OPTIONS /api/invites/hint HTTP/1.1" 200
+2026-12-12 21:14:25,584 INFO     main - REQUEST START method=POST path=/api/invites/hint
+2026-12-12 21:14:25,600 INFO     invite_routes - Hint issued ref=69452157f7 jti=c08ac43b-7ec8-4f3e-9fe1-61b87154950e count=1
+2026-12-12 21:14:25,602 INFO     main - REQUEST END method=POST path=/api/invites/hint status=200 duration=17.75ms
+2026-12-12 21:14:25,602 INFO     uvicorn.access - 127.0.0.1:64513 - "POST /api/invites/hint HTTP/1.1" 200
+2026-12-12 21:15:17,290 INFO     main - REQUEST START method=OPTIONS path=/api/invites/complete
+2026-12-12 21:15:17,292 INFO     main - REQUEST END method=OPTIONS path=/api/invites/complete status=200 duration=1.09ms
+2026-12-12 21:15:17,292 INFO     uvicorn.access - 127.0.0.1:55816 - "OPTIONS /api/invites/complete HTTP/1.1" 200
+2026-12-12 21:15:17,295 INFO     main - REQUEST START method=POST path=/api/invites/complete
+2026-12-12 21:15:17,299 INFO     invite_routes - info complete_invite.......entering
+2026-12-12 21:15:17,300 DEBUG    invite_routes - debug complete_invite.......entering
+2026-12-12 21:15:17,309 INFO     invite_routes - Invite completed ref=69452157f7 newly=True policy=B2C_1A_InvitePasswordSet_Test
+2026-12-12 21:15:17,311 INFO     main - REQUEST END method=POST path=/api/invites/complete status=200 duration=15.53ms
+2026-12-12 21:15:17,311 INFO     uvicorn.access - 127.0.0.1:55816 - "POST /api/invites/complete HTTP/1.1" 200
+2026-12-12 21:33:15,810 INFO     main - REQUEST START method=OPTIONS path=/api/invites/hint
+2026-12-12 21:33:15,811 INFO     main - REQUEST END method=OPTIONS path=/api/invites/hint status=200 duration=0.76ms
+2026-12-12 21:33:15,812 INFO     uvicorn.access - 127.0.0.1:58495 - "OPTIONS /api/invites/hint HTTP/1.1" 200
+2026-12-12 21:33:15,818 INFO     main - REQUEST START method=POST path=/api/invites/hint
+2026-12-12 21:33:15,835 INFO     invite_routes - Hint issued ref=6d877a6835 jti=fe9203c2-f21d-48a4-b940-d5432fc9cd18 count=1
+2026-12-12 21:33:15,837 INFO     main - REQUEST END method=POST path=/api/invites/hint status=200 duration=19.37ms
+2026-12-12 21:33:15,840 INFO     uvicorn.access - 127.0.0.1:58495 - "POST /api/invites/hint HTTP/1.1" 200
+2026-12-12 21:33:49,529 INFO     main - REQUEST START method=OPTIONS path=/api/invites/complete
+2026-12-12 21:33:49,530 INFO     main - REQUEST END method=OPTIONS path=/api/invites/complete status=200 duration=0.79ms
+2026-12-12 21:33:49,531 INFO     uvicorn.access - 127.0.0.1:49670 - "OPTIONS /api/invites/complete HTTP/1.1" 200
+2026-12-12 21:33:49,534 INFO     main - REQUEST START method=POST path=/api/invites/complete
+2026-12-12 21:33:49,539 INFO     invite_routes - info complete_invite.......entering
+2026-12-12 21:33:49,539 DEBUG    invite_routes - debug complete_invite.......entering
+2026-12-12 21:33:49,550 INFO     invite_routes - Invite completed ref=6d877a6835 newly=True policy=B2C_1A_InvitePasswordSet_Test
+2026-12-12 21:33:49,551 INFO     main - REQUEST END method=POST path=/api/invites/complete status=200 duration=16.82ms
+2026-12-12 21:33:49,552 INFO     uvicorn.access - 127.0.0.1:49670 - "POST /api/invites/complete HTTP/1.1" 200
+2026-12-12 21:34:56,612 INFO     main - REQUEST START method=OPTIONS path=/api/profile
+2026-12-12 21:34:56,612 INFO     main - REQUEST END method=OPTIONS path=/api/profile status=200 duration=0.78ms
+2026-12-12 21:34:56,613 INFO     uvicorn.access - 127.0.0.1:49670 - "OPTIONS /api/profile HTTP/1.1" 200
+2026-12-12 21:34:56,615 INFO     main - REQUEST START method=GET path=/api/profile
+2026-12-12 21:34:56,618 INFO     main - Profile fetch for oid=8541eac4-a24f-42b3-ba3c-61917322609b
+2026-12-12 21:34:56,618 DEBUG    httpx - load_ssl_context verify=True cert=None trust_env=True http2=False
+2026-12-12 21:34:56,620 DEBUG    httpx - load_verify_locations cafile='C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff\\.venv\\Lib\\site-packages\\certifi\\cacert.pem'
+2026-12-12 21:34:56,949 DEBUG    httpcore.connection - connect_tcp.started host='login.microsoftonline.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-12 21:34:56,981 DEBUG    httpcore.connection - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED802A80>
+2026-12-12 21:34:56,981 DEBUG    httpcore.connection - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000192ED34F6E0> server_hostname='login.microsoftonline.com' timeout=5.0
+2026-12-12 21:34:57,053 DEBUG    httpcore.connection - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED803110>
+2026-12-12 21:34:57,054 DEBUG    httpcore.http11 - send_request_headers.started request=<Request [b'POST']>
+2026-12-12 21:34:57,054 DEBUG    httpcore.http11 - send_request_headers.complete
+2026-12-12 21:34:57,054 DEBUG    httpcore.http11 - send_request_body.started request=<Request [b'POST']>
+2026-12-12 21:34:57,054 DEBUG    httpcore.http11 - send_request_body.complete
+2026-12-12 21:34:57,054 DEBUG    httpcore.http11 - receive_response_headers.started request=<Request [b'POST']>
+2026-12-12 21:34:57,198 DEBUG    httpcore.http11 - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Cache-Control', b'no-store, no-cache'), (b'Pragma', b'no-cache'), (b'Content-Type', b'application/json; charset=utf-8'), (b'Expires', b'-1'), (b'Strict-Transport-Security', b'max-age=31536000; includeSubDomains'), (b'X-Content-Type-Options', b'nosniff'), (b'x-ms-clientdata', b'e|||microsoftonline.com|none'), (b'P3P', b'CP="DSP CUR OTPi IND OTRi ONL FIN"'), (b'x-ms-request-id', b'c4be5f8e-9f30-4393-a9ac-35d3b6927f00'), (b'x-ms-ests-server', b'2.1.25687.12 - WUS3 ProdSlices'), (b'x-ms-httpver', b'1.1'), (b'x-ms-srs', b'1.P'), (b'Content-Security-Policy-Report-Only', b"object-src 'none'; base-uri 'self'; script-src 'self' 'nonce-MDrFL_IxTYT6O_afodrLdQ' 'unsafe-inline' 'unsafe-eval' https://*.msauth.net https://*.msftauth.net https://*.msftauthimages.net https://*.msauthimages.net https://*.msidentity.com https://*.microsoftonline-p.com https://*.microsoftazuread-sso.com https://*.azureedge.net https://*.outlook.com https://*.office.com https://*.office365.com https://*.microsoft.com https://*.bing.com 'report-sample'; report-uri https://cspv2.core.microsoft/report/7290fd99-e070-4ee6-abdf-b2158190ceff/ESTS-UX-All"), (b'X-XSS-Protection', b'0'), (b'Set-Cookie', b'fpc=AlJIhmzpTMRDvPZxOVM7MPOiwhpdAQAAAGAJsOIOAAAA; expires=Tue, 12-Jan-2027 03:34:57 GMT; path=/; secure; HttpOnly; SameSite=None'), (b'Set-Cookie', b'x-ms-gateway-slice=estsfd; path=/; secure; samesite=none; httponly'), (b'Set-Cookie', b'stsservicecookie=estsfd; path=/; secure; samesite=none; httponly'), (b'Date', b'Sun, 13 Dec 2026 03:34:57 GMT'), (b'Content-Length', b'2411')])
+2026-12-12 21:34:57,199 INFO     httpx - HTTP Request: POST https://login.microsoftonline.com/477bae07-b9cc-424b-a0a2-d630a32e7b10/oauth2/v2.0/token "HTTP/1.1 200 OK"
+2026-12-12 21:34:57,200 DEBUG    httpcore.http11 - receive_response_body.started request=<Request [b'POST']>
+2026-12-12 21:34:57,200 DEBUG    httpcore.http11 - receive_response_body.complete
+2026-12-12 21:34:57,200 DEBUG    httpcore.http11 - response_closed.started
+2026-12-12 21:34:57,200 DEBUG    httpcore.http11 - response_closed.complete
+2026-12-12 21:34:57,201 DEBUG    httpcore.connection - close.started
+2026-12-12 21:34:57,201 DEBUG    httpcore.connection - close.complete
+2026-12-12 21:34:57,201 DEBUG    graph_client - Acquired new Graph token (expires_in=3599)
+2026-12-12 21:34:57,201 DEBUG    httpx - load_ssl_context verify=True cert=None trust_env=True http2=False
+2026-12-12 21:34:57,202 DEBUG    httpx - load_verify_locations cafile='C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff\\.venv\\Lib\\site-packages\\certifi\\cacert.pem'
+2026-12-12 21:34:57,513 DEBUG    httpcore.connection - connect_tcp.started host='graph.microsoft.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-12 21:34:57,545 DEBUG    httpcore.connection - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED816970>
+2026-12-12 21:34:57,545 DEBUG    httpcore.connection - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000192ED34DD00> server_hostname='graph.microsoft.com' timeout=5.0
+2026-12-12 21:34:57,616 DEBUG    httpcore.connection - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED8166D0>
+2026-12-12 21:34:57,617 DEBUG    httpcore.http11 - send_request_headers.started request=<Request [b'GET']>
+2026-12-12 21:34:57,617 DEBUG    httpcore.http11 - send_request_headers.complete
+2026-12-12 21:34:57,618 DEBUG    httpcore.http11 - send_request_body.started request=<Request [b'GET']>
+2026-12-12 21:34:57,618 DEBUG    httpcore.http11 - send_request_body.complete
+2026-12-12 21:34:57,618 DEBUG    httpcore.http11 - receive_response_headers.started request=<Request [b'GET']>
+2026-12-12 21:34:57,780 DEBUG    httpcore.http11 - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Cache-Control', b'no-cache'), (b'Transfer-Encoding', b'chunked'), (b'Content-Type', b'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8'), (b'Content-Encoding', b'gzip'), (b'Vary', b'Accept-Encoding'), (b'Strict-Transport-Security', b'max-age=31536000'), (b'request-id', b'7ce105a8-3707-4e3f-8f96-4f9f15e577f5'), (b'client-request-id', b'7ce105a8-3707-4e3f-8f96-4f9f15e577f5'), (b'x-ms-ags-diagnostic', b'{"ServerInfo":{"DataCenter":"Central US","Slice":"E","Ring":"4","ScaleUnit":"002","RoleInstance":"DS3PEPF00003756"}}'), (b'x-ms-resource-unit', b'1'), (b'OData-Version', b'4.0'), (b'Date', b'Sun, 13 Dec 2026 03:34:56 GMT')])
+2026-12-12 21:34:57,781 INFO     httpx - HTTP Request: GET https://graph.microsoft.com/v1.0/users/8541eac4-a24f-42b3-ba3c-61917322609b?%24select=id%2CdisplayName%2CgivenName%2Csurname%2Cmail%2CjobTitle%2Cdepartment%2CcompanyName%2CemployeeId%2CmobilePhone%2CbusinessPhones%2CmobilePhoneMFA "HTTP/1.1 200 OK"
+2026-12-12 21:34:57,781 DEBUG    httpcore.http11 - receive_response_body.started request=<Request [b'GET']>
+2026-12-12 21:34:57,781 DEBUG    httpcore.http11 - receive_response_body.complete
+2026-12-12 21:34:57,782 DEBUG    httpcore.http11 - response_closed.started
+2026-12-12 21:34:57,782 DEBUG    httpcore.http11 - response_closed.complete
+2026-12-12 21:34:57,782 DEBUG    httpcore.connection - close.started
+2026-12-12 21:34:57,782 DEBUG    httpcore.connection - close.complete
+2026-12-12 21:34:57,783 DEBUG    httpx - load_ssl_context verify=True cert=None trust_env=True http2=False
+2026-12-12 21:34:57,783 DEBUG    httpx - load_verify_locations cafile='C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff\\.venv\\Lib\\site-packages\\certifi\\cacert.pem'
+2026-12-12 21:34:58,027 DEBUG    httpcore.connection - connect_tcp.started host='graph.microsoft.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-12 21:34:58,054 DEBUG    httpcore.connection - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED3C1570>
+2026-12-12 21:34:58,054 DEBUG    httpcore.connection - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000192ED34F890> server_hostname='graph.microsoft.com' timeout=5.0
+2026-12-12 21:34:58,114 DEBUG    httpcore.connection - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED326690>
+2026-12-12 21:34:58,115 DEBUG    httpcore.http11 - send_request_headers.started request=<Request [b'GET']>
+2026-12-12 21:34:58,115 DEBUG    httpcore.http11 - send_request_headers.complete
+2026-12-12 21:34:58,115 DEBUG    httpcore.http11 - send_request_body.started request=<Request [b'GET']>
+2026-12-12 21:34:58,116 DEBUG    httpcore.http11 - send_request_body.complete
+2026-12-12 21:34:58,116 DEBUG    httpcore.http11 - receive_response_headers.started request=<Request [b'GET']>
+2026-12-12 21:34:58,949 DEBUG    httpcore.http11 - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Transfer-Encoding', b'chunked'), (b'Content-Type', b'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8'), (b'Content-Encoding', b'gzip'), (b'Vary', b'Accept-Encoding'), (b'Strict-Transport-Security', b'max-age=31536000'), (b'request-id', b'396c0bef-39fb-45b4-b18c-40b49318aa4c'), (b'client-request-id', b'396c0bef-39fb-45b4-b18c-40b49318aa4c'), (b'x-ms-ags-diagnostic', b'{"ServerInfo":{"DataCenter":"Central US","Slice":"E","Ring":"4","ScaleUnit":"002","RoleInstance":"DS3PEPF00014D78"}}'), (b'OData-Version', b'4.0'), (b'Date', b'Sun, 13 Dec 2026 03:34:58 GMT')])
+2026-12-12 21:34:58,950 INFO     httpx - HTTP Request: GET https://graph.microsoft.com/v1.0/users/8541eac4-a24f-42b3-ba3c-61917322609b/authentication/phoneMethods/3179e48a-750b-4051-897c-87b9720928f7 "HTTP/1.1 200 OK"
+2026-12-12 21:34:58,950 DEBUG    httpcore.http11 - receive_response_body.started request=<Request [b'GET']>
+2026-12-12 21:34:58,950 DEBUG    httpcore.http11 - receive_response_body.complete
+2026-12-12 21:34:58,950 DEBUG    httpcore.http11 - response_closed.started
+2026-12-12 21:34:58,951 DEBUG    httpcore.http11 - response_closed.complete
+2026-12-12 21:34:58,951 DEBUG    httpcore.connection - close.started
+2026-12-12 21:34:58,951 DEBUG    httpcore.connection - close.complete
+2026-12-12 21:34:58,952 INFO     main - REQUEST END method=GET path=/api/profile status=200 duration=2336.81ms
+2026-12-12 21:34:58,953 INFO     uvicorn.access - 127.0.0.1:49670 - "GET /api/profile HTTP/1.1" 200
+2026-12-12 21:49:24,979 INFO     main - REQUEST START method=OPTIONS path=/api/profile
+2026-12-12 21:49:24,980 INFO     main - REQUEST END method=OPTIONS path=/api/profile status=200 duration=1.04ms
+2026-12-12 21:49:24,980 INFO     uvicorn.access - 127.0.0.1:62326 - "OPTIONS /api/profile HTTP/1.1" 200
+2026-12-12 21:49:24,983 INFO     main - REQUEST START method=GET path=/api/profile
+2026-12-12 21:49:24,986 INFO     main - Profile fetch for oid=18fa2485-7039-43b0-b725-1bfb823c5003
+2026-12-12 21:49:24,986 DEBUG    httpx - load_ssl_context verify=True cert=None trust_env=True http2=False
+2026-12-12 21:49:24,987 DEBUG    httpx - load_verify_locations cafile='C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff\\.venv\\Lib\\site-packages\\certifi\\cacert.pem'
+2026-12-12 21:49:25,317 DEBUG    httpcore.connection - connect_tcp.started host='graph.microsoft.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-12 21:49:25,389 DEBUG    httpcore.connection - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED326C90>
+2026-12-12 21:49:25,389 DEBUG    httpcore.connection - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000192ED34D520> server_hostname='graph.microsoft.com' timeout=5.0
+2026-12-12 21:49:25,454 DEBUG    httpcore.connection - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED364F70>
+2026-12-12 21:49:25,455 DEBUG    httpcore.http11 - send_request_headers.started request=<Request [b'GET']>
+2026-12-12 21:49:25,456 DEBUG    httpcore.http11 - send_request_headers.complete
+2026-12-12 21:49:25,456 DEBUG    httpcore.http11 - send_request_body.started request=<Request [b'GET']>
+2026-12-12 21:49:25,457 DEBUG    httpcore.http11 - send_request_body.complete
+2026-12-12 21:49:25,457 DEBUG    httpcore.http11 - receive_response_headers.started request=<Request [b'GET']>
+2026-12-12 21:49:25,721 DEBUG    httpcore.http11 - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Cache-Control', b'no-cache'), (b'Transfer-Encoding', b'chunked'), (b'Content-Type', b'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8'), (b'Content-Encoding', b'gzip'), (b'Vary', b'Accept-Encoding'), (b'Strict-Transport-Security', b'max-age=31536000'), (b'request-id', b'22ce7a45-2399-4363-8458-7a42b4f20e9f'), (b'client-request-id', b'22ce7a45-2399-4363-8458-7a42b4f20e9f'), (b'x-ms-ags-diagnostic', b'{"ServerInfo":{"DataCenter":"Central US","Slice":"E","Ring":"4","ScaleUnit":"003","RoleInstance":"DS1PEPF00020136"}}'), (b'x-ms-resource-unit', b'1'), (b'OData-Version', b'4.0'), (b'Date', b'Sun, 13 Dec 2026 03:49:25 GMT')])
+2026-12-12 21:49:25,722 INFO     httpx - HTTP Request: GET https://graph.microsoft.com/v1.0/users/18fa2485-7039-43b0-b725-1bfb823c5003?%24select=id%2CdisplayName%2CgivenName%2Csurname%2Cmail%2CjobTitle%2Cdepartment%2CcompanyName%2CemployeeId%2CmobilePhone%2CbusinessPhones%2CmobilePhoneMFA "HTTP/1.1 200 OK"
+2026-12-12 21:49:25,723 DEBUG    httpcore.http11 - receive_response_body.started request=<Request [b'GET']>
+2026-12-12 21:49:25,724 DEBUG    httpcore.http11 - receive_response_body.complete
+2026-12-12 21:49:25,724 DEBUG    httpcore.http11 - response_closed.started
+2026-12-12 21:49:25,724 DEBUG    httpcore.http11 - response_closed.complete
+2026-12-12 21:49:25,725 DEBUG    httpcore.connection - close.started
+2026-12-12 21:49:25,725 DEBUG    httpcore.connection - close.complete
+2026-12-12 21:49:25,726 DEBUG    httpx - load_ssl_context verify=True cert=None trust_env=True http2=False
+2026-12-12 21:49:25,726 DEBUG    httpx - load_verify_locations cafile='C:\\myproj\\repos\\b2ctools\\tools\\invite-signin\\bff\\.venv\\Lib\\site-packages\\certifi\\cacert.pem'
+2026-12-12 21:49:25,987 DEBUG    httpcore.connection - connect_tcp.started host='graph.microsoft.com' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-12 21:49:26,029 DEBUG    httpcore.connection - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED365910>
+2026-12-12 21:49:26,029 DEBUG    httpcore.connection - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000192ED34FC80> server_hostname='graph.microsoft.com' timeout=5.0
+2026-12-12 21:49:26,095 DEBUG    httpcore.connection - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000192ED7F2490>
+2026-12-12 21:49:26,095 DEBUG    httpcore.http11 - send_request_headers.started request=<Request [b'GET']>
+2026-12-12 21:49:26,096 DEBUG    httpcore.http11 - send_request_headers.complete
+2026-12-12 21:49:26,096 DEBUG    httpcore.http11 - send_request_body.started request=<Request [b'GET']>
+2026-12-12 21:49:26,096 DEBUG    httpcore.http11 - send_request_body.complete
+2026-12-12 21:49:26,096 DEBUG    httpcore.http11 - receive_response_headers.started request=<Request [b'GET']>
+2026-12-12 21:49:26,640 DEBUG    httpcore.http11 - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Transfer-Encoding', b'chunked'), (b'Content-Type', b'application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8'), (b'Content-Encoding', b'gzip'), (b'Vary', b'Accept-Encoding'), (b'Strict-Transport-Security', b'max-age=31536000'), (b'request-id', b'b665ac9e-bedf-42bf-b86a-2cfc77888587'), (b'client-request-id', b'b665ac9e-bedf-42bf-b86a-2cfc77888587'), (b'x-ms-ags-diagnostic', b'{"ServerInfo":{"DataCenter":"Central US","Slice":"E","Ring":"4","ScaleUnit":"003","RoleInstance":"DS1PEPF0003FB75"}}'), (b'OData-Version', b'4.0'), (b'Date', b'Sun, 13 Dec 2026 03:49:25 GMT')])
+2026-12-12 21:49:26,641 INFO     httpx - HTTP Request: GET https://graph.microsoft.com/v1.0/users/18fa2485-7039-43b0-b725-1bfb823c5003/authentication/phoneMethods/3179e48a-750b-4051-897c-87b9720928f7 "HTTP/1.1 200 OK"
+2026-12-12 21:49:26,642 DEBUG    httpcore.http11 - receive_response_body.started request=<Request [b'GET']>
+2026-12-12 21:49:26,642 DEBUG    httpcore.http11 - receive_response_body.complete
+2026-12-12 21:49:26,643 DEBUG    httpcore.http11 - response_closed.started
+2026-12-12 21:49:26,643 DEBUG    httpcore.http11 - response_closed.complete
+2026-12-12 21:49:26,643 DEBUG    httpcore.connection - close.started
+2026-12-12 21:49:26,643 DEBUG    httpcore.connection - close.complete
+2026-12-12 21:49:26,644 INFO     main - REQUEST END method=GET path=/api/profile status=200 duration=1660.81ms
+2026-12-12 21:49:26,644 INFO     uvicorn.access - 127.0.0.1:62326 - "GET /api/profile HTTP/1.1" 200
+2026-12-12 22:09:17,264 INFO     main - REQUEST START method=POST path=/api/invites
+2026-12-12 22:09:17,289 INFO     invite_routes - Invite created ref=4bdc30c6fd oid=050239b3-88a1-4a16-bb52-9295b2838c5f expires_at=1797394157
+2026-12-12 22:09:17,292 INFO     main - REQUEST END method=POST path=/api/invites status=201 duration=28.40ms
+2026-12-12 22:09:17,293 INFO     uvicorn.access - 127.0.0.1:63903 - "POST /api/invites HTTP/1.1" 201
+2026-12-12 22:09:33,320 INFO     main - REQUEST START method=POST path=/api/invites
+2026-12-12 22:09:33,340 INFO     invite_routes - Invite created ref=ddf7e087a4 oid=b05629fc-5ed3-4304-9c5c-0eca7dfb64ec expires_at=1797394173
+2026-12-12 22:09:33,343 INFO     main - REQUEST END method=POST path=/api/invites status=201 duration=22.43ms
+2026-12-12 22:09:33,344 INFO     uvicorn.access - 127.0.0.1:55493 - "POST /api/invites HTTP/1.1" 201
+2026-12-12 22:09:54,019 INFO     main - REQUEST START method=OPTIONS path=/api/invites/hint
+2026-12-12 22:09:54,019 INFO     main - REQUEST END method=OPTIONS path=/api/invites/hint status=200 duration=0.76ms
+2026-12-12 22:09:54,020 INFO     uvicorn.access - 127.0.0.1:51012 - "OPTIONS /api/invites/hint HTTP/1.1" 200
+2026-12-12 22:09:54,023 INFO     main - REQUEST START method=POST path=/api/invites/hint
+2026-12-12 22:09:54,037 INFO     invite_routes - Hint issued ref=4bdc30c6fd jti=7bf7bbac-ef51-4add-b13f-8ae4220c1642 count=1
+2026-12-12 22:09:54,039 INFO     main - REQUEST END method=POST path=/api/invites/hint status=200 duration=16.40ms
+2026-12-12 22:09:54,040 INFO     uvicorn.access - 127.0.0.1:51012 - "POST /api/invites/hint HTTP/1.1" 200
+2026-12-12 22:10:34,944 INFO     main - REQUEST START method=OPTIONS path=/api/invites/complete
+2026-12-12 22:10:34,944 INFO     main - REQUEST END method=OPTIONS path=/api/invites/complete status=200 duration=0.94ms
+2026-12-12 22:10:34,945 INFO     uvicorn.access - 127.0.0.1:49193 - "OPTIONS /api/invites/complete HTTP/1.1" 200
+2026-12-12 22:10:34,947 INFO     main - REQUEST START method=POST path=/api/invites/complete
+2026-12-12 22:10:34,950 INFO     invite_routes - info complete_invite.......entering
+2026-12-12 22:10:34,950 DEBUG    invite_routes - debug complete_invite.......entering
+2026-12-12 22:10:34,959 INFO     invite_routes - Invite completed ref=4bdc30c6fd newly=True policy=B2C_1A_InvitePasswordSet_Test
+2026-12-12 22:10:34,960 INFO     main - REQUEST END method=POST path=/api/invites/complete status=200 duration=13.09ms
+2026-12-12 22:10:34,961 INFO     uvicorn.access - 127.0.0.1:49193 - "POST /api/invites/complete HTTP/1.1" 200
+2026-12-12 22:13:43,925 INFO     main - REQUEST START method=POST path=/api/invites/hint
+2026-12-12 22:13:43,932 INFO     main - REQUEST END method=POST path=/api/invites/hint status=410 duration=6.61ms
+2026-12-12 22:13:43,932 INFO     uvicorn.access - 127.0.0.1:62041 - "POST /api/invites/hint HTTP/1.1" 410
+2026-12-12 22:20:33,933 INFO     main - REQUEST START method=OPTIONS path=/api/invites/hint
+2026-12-12 22:20:33,933 INFO     main - REQUEST END method=OPTIONS path=/api/invites/hint status=200 duration=0.75ms
+2026-12-12 22:20:33,934 INFO     uvicorn.access - 127.0.0.1:62281 - "OPTIONS /api/invites/hint HTTP/1.1" 200
+2026-12-12 22:20:33,937 INFO     main - REQUEST START method=POST path=/api/invites/hint
+2026-12-12 22:20:33,942 INFO     main - REQUEST END method=POST path=/api/invites/hint status=410 duration=4.83ms
+2026-12-12 22:20:33,942 INFO     uvicorn.access - 127.0.0.1:62281 - "POST /api/invites/hint HTTP/1.1" 410
+2026-12-12 22:20:48,023 INFO     main - REQUEST START method=POST path=/api/invites/hint
+2026-12-12 22:20:48,054 INFO     invite_routes - Hint issued ref=ddf7e087a4 jti=27ca4429-5382-43db-a741-3677668d93bd count=1
+2026-12-12 22:20:48,056 INFO     main - REQUEST END method=POST path=/api/invites/hint status=200 duration=33.35ms
+2026-12-12 22:20:48,056 INFO     uvicorn.access - 127.0.0.1:61266 - "POST /api/invites/hint HTTP/1.1" 200
+2026-12-12 22:22:01,842 INFO     main - REQUEST START method=OPTIONS path=/api/invites/complete
+2026-12-12 22:22:01,843 INFO     main - REQUEST END method=OPTIONS path=/api/invites/complete status=200 duration=0.81ms
+2026-12-12 22:22:01,843 INFO     uvicorn.access - 127.0.0.1:59911 - "OPTIONS /api/invites/complete HTTP/1.1" 200
+2026-12-12 22:22:01,846 INFO     main - REQUEST START method=POST path=/api/invites/complete
+2026-12-12 22:22:02,102 INFO     invite_routes - info complete_invite.......entering
+2026-12-12 22:22:02,102 DEBUG    invite_routes - debug complete_invite.......entering
+2026-12-12 22:22:02,110 INFO     invite_routes - Invite completed ref=ddf7e087a4 newly=True policy=B2C_1A_InvitePasswordSet_Test
+2026-12-12 22:22:02,111 INFO     main - REQUEST END method=POST path=/api/invites/complete status=200 duration=265.56ms
+2026-12-12 22:22:02,112 INFO     uvicorn.access - 127.0.0.1:59911 - "POST /api/invites/complete HTTP/1.1" 200
+2026-12-12 22:25:52,896 INFO     main - REQUEST START method=GET path=/api/b2c/validate-hint
+2026-12-12 22:25:52,901 INFO     main - REQUEST END method=GET path=/api/b2c/validate-hint status=405 duration=4.41ms
+2026-12-12 22:25:52,902 INFO     uvicorn.access - 97.86.16.110:0 - "GET /api/b2c/validate-hint HTTP/1.1" 405
+2026-12-12 22:25:52,995 INFO     main - REQUEST START method=GET path=/favicon.ico
+2026-12-12 22:25:52,996 INFO     main - REQUEST END method=GET path=/favicon.ico status=404 duration=1.11ms
+2026-12-12 22:25:52,997 INFO     uvicorn.access - 97.86.16.110:0 - "GET /favicon.ico HTTP/1.1" 404
+2026-12-12 22:26:24,000 INFO     main - REQUEST START method=POST path=/api/invites/hint
+2026-12-12 22:26:24,009 INFO     main - REQUEST END method=POST path=/api/invites/hint status=410 duration=9.13ms
+2026-12-12 22:26:24,009 INFO     uvicorn.access - 127.0.0.1:60010 - "POST /api/invites/hint HTTP/1.1" 410
+2026-12-12 22:26:50,869 INFO     uvicorn.error - Shutting down
+2026-12-12 22:26:50,984 INFO     uvicorn.error - Waiting for application shutdown.
+2026-12-12 22:26:50,986 INFO     uvicorn.error - Application shutdown complete.
+2026-12-12 22:26:50,987 INFO     uvicorn.error - Finished server process [9032]
+2026-12-12 22:26:51,233 INFO     uvicorn.error - Stopping reloader process [26332]
