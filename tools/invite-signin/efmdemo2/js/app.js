@@ -516,8 +516,8 @@ async function bootstrap() {
             const outcome = await finishInvite(result);
             if (outcome === "blocked") return;
             if (outcome === "ok") {
-                showPanel = false;
-                sessionStorage.removeItem("showPanelValue");
+                showPanel = true;
+                sessionStorage.setItem("showPanelValue", "true");
                 Logger.info("INVITE_PROFILE_ENABLED", {
                     showPanel
                 });
