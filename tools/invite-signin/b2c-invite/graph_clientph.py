@@ -20,6 +20,7 @@ import logging
 
 import msal
 import requests
+import time
 
 log = logging.getLogger(__name__)
 
@@ -443,13 +444,25 @@ def set_mfa_phone(
     headers = graph_headers(token)
 
     # ── Step 1: GET existing phone methods ────────────────────────────────────
-    resp = requests.get(methods_url, headers=headers, timeout=30)
+    """resp = requests.get(methods_url, headers=headers, timeout=30)
     if resp.status_code != 200:
         raise RuntimeError(
             f"Failed to read phoneMethods for user {user_id} "
             f"[{resp.status_code}]: {resp.text}"
         )
-
+    """
+  # ── Step 1: GET existing phone methods (with retry for B2C replication) ──
+    for attempt in range(4):
+        resp = requests.get(methods_url, headers=headers, timeout=30)
+        if resp.status_code == 200:
+            break
+        if resp.status_code == 404 and attempt < 3:
+            time.sleep(2 ** attempt)  # waits 1s, 2s, 4s
+            continue
+        raise RuntimeError(
+            f"Failed to read phoneMethods for user {user_id} "
+            f"[{resp.status_code}]: {resp.text}"
+        )  
     existing_methods = resp.json().get("value", [])
     existing_mobile  = next(
         (m for m in existing_methods if m.get("phoneType") == "mobile"),
